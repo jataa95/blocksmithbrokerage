@@ -6,6 +6,7 @@ import { Intro } from "@/components/Intro";
 import { Menu } from "@/components/Menu";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
+import OjdznCredit from "../components/OjdznCredit";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Menu />
         {children}
         <Footer />
+        <OjdznCredit from="blocksmithbrokerage" />
         <SmoothScroll />
         <Cursor />
       </body>

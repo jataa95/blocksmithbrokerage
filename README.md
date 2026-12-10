@@ -32,8 +32,8 @@ the sitemap and structured data use it; on Vercel the production URL is used whe
 
 ## Hero video
 
-The home hero plays `public/videos/hero-ajah.mp4`, set by `heroVideo` in `src/lib/content.ts`. On first visit
-the film opens from a small window while a counter tracks how much of it has buffered; repeat visits in the same
+The home hero plays `public/videos/hero-ajah.mp4`, set by `heroVideo` in `src/lib/content.ts`. On first visit the logo shows on a dark
+screen until enough of the film has buffered, then fades away to the film; repeat visits in the same
 session open straight to the hero. The film plays full-screen on every device.
 The current film is a 720p portrait phone clip, so it looks soft on large desktop screens; a landscape 1080p or 4K
 clip of a property will make the desktop hero sharp.

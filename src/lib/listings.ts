@@ -184,3 +184,9 @@ export const listings: Listing[] = [
 ];
 
 export const getListing = (slug: string) => listings.find((l) => l.slug === slug);
+
+/** Newest first, by reference number (BB-05 before BB-04). Use for any ordered list of homes. */
+export const latestListings: Listing[] = [...listings].sort((a, b) => b.ref.localeCompare(a.ref, "en", { numeric: true }));
+
+/** Short form of a listing's title, for chips: "Governor’s Consent / Building Approval" → "Governor’s Consent". */
+export const titleShort = (l: Listing) => l.title.split("/")[0].trim();

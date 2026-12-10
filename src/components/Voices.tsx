@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { faqs, testimonials } from "@/lib/content";
-import { FadeUp, MaskText, WordsIn } from "./Reveal";
+import { testimonials } from "@/lib/content";
+import { FadeUp, WordsIn } from "./Reveal";
 
 export function Testimonials() {
   const [i, setI] = useState(0);
@@ -47,7 +47,7 @@ export function Testimonials() {
                     type="button"
                     aria-label="Previous testimonial"
                     onClick={() => setI((i - 1 + testimonials.length) % testimonials.length)}
-                    className="capsule size-10 justify-center !px-0 text-ink hover:bg-ink hover:text-white"
+                    className="btn btn-outline btn-round"
                   >
                     ←
                   </button>
@@ -55,7 +55,7 @@ export function Testimonials() {
                     type="button"
                     aria-label="Next testimonial"
                     onClick={() => setI((i + 1) % testimonials.length)}
-                    className="capsule size-10 justify-center !px-0 text-ink hover:bg-ink hover:text-white"
+                    className="btn btn-outline btn-round"
                   >
                     →
                   </button>
@@ -64,58 +64,6 @@ export function Testimonials() {
             </figcaption>
           </FadeUp>
         </figure>
-      </div>
-    </section>
-  );
-}
-
-export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <section className="bg-white px-4 py-[10vw] sm:px-6">
-      <div className="grid gap-10 md:grid-cols-[32%_1fr]">
-        <div>
-          <MaskText text={"Questions,\n*answered.*"} className="t-h2 text-accent" />
-          <FadeUp className="mt-6 max-w-[300px] text-[15px] leading-relaxed text-ink/70" delay={150}>
-            Quick answers to what clients ask us most. Can’t find yours? Just ask.
-          </FadeUp>
-        </div>
-        <ul className="border-t border-line">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <li key={f.q} className="border-b border-line">
-                <FadeUp delay={i * 70}>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                  >
-                    <span className="text-[clamp(20px,1.8vw,30px)] font-medium tracking-[-0.03em] text-accent">{f.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`grid size-9 shrink-0 place-items-center rounded-full border border-accent/30 text-accent transition-transform duration-500 ease-[var(--ease-spring)] ${
-                        isOpen ? "rotate-45" : ""
-                      }`}
-                    >
-                      +
-                    </span>
-                  </button>
-                  <div
-                    className={`grid transition-[grid-template-rows] duration-700 ease-[var(--ease-out)] ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
-                  >
-                    <p className="overflow-hidden">
-                      <span className="block max-w-[620px] pb-6 text-[15px] leading-relaxed text-ink/70">{f.a}</span>
-                    </p>
-                  </div>
-                </FadeUp>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </section>
   );

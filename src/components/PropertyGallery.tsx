@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { Photo } from "@/lib/listings";
 import { lockScroll } from "./SmoothScroll";
+import { ButtonInner, buttonClass } from "./Button";
 
 /** A property's photos (cover first) in a masonry grid, with a full-screen viewer. */
 export function PropertyGallery({ photos, name }: { photos: Photo[]; name: string }) {
@@ -77,10 +78,10 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
             <button
               type="button"
               onClick={() => setOpen(null)}
-              className="capsule shrink-0 border-white/30 hover:bg-white hover:text-ink"
+              className={buttonClass({ variant: "glass", size: "sm", plain: true })}
               autoFocus
             >
-              Close ✕
+              <ButtonInner plain>Close ✕</ButtonInner>
             </button>
           </div>
           <div className="relative min-h-0 flex-1" onClick={() => setOpen(null)}>
@@ -99,7 +100,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
               type="button"
               aria-label="Previous photo"
               onClick={() => step(-1)}
-              className="capsule size-11 justify-center !px-0 border-white/30 hover:bg-white hover:text-ink"
+              className="btn btn-glass btn-round"
             >
               ←
             </button>
@@ -107,7 +108,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
               type="button"
               aria-label="Next photo"
               onClick={() => step(1)}
-              className="capsule size-11 justify-center !px-0 border-white/30 hover:bg-white hover:text-ink"
+              className="btn btn-glass btn-round"
             >
               →
             </button>

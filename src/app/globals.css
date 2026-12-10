@@ -206,16 +206,12 @@ html.lenis body {
   overflow: hidden;
   position: relative;
   opacity: 0.25;
-  filter: grayscale(1);
   transition:
     opacity 420ms var(--ease-out),
     filter 420ms var(--ease-out);
 }
 .reading-icon.is-read {
   opacity: 1;
-}
-.reading-icon:hover {
-  filter: none;
 }
 
 /* ---------- Photography ----------
@@ -243,27 +239,226 @@ html.lenis body {
   will-change: transform;
 }
 
-/* ---------- Capsule buttons ---------- */
-.capsule {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  font-size: 12px;
+/* ---------- Statement bento ---------- */
+.stat-figure {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 6.4vw, 120px);
   font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+.stat-card:first-child .stat-figure {
+  font-size: clamp(96px, 11vw, 200px);
+}
+.stat-card {
+  opacity: 0;
+  transform: translateY(24px);
   transition:
-    background-color 400ms var(--ease-out),
-    color 400ms var(--ease-out),
-    border-color 400ms var(--ease-out);
+    opacity 900ms var(--ease-out) var(--d, 0ms),
+    transform 1100ms var(--ease-out) var(--d, 0ms);
 }
-.capsule svg {
-  transition: transform 500ms var(--ease-spring);
+.stat-card.is-in {
+  opacity: 1;
+  transform: none;
 }
-.capsule:hover svg {
-  transform: translate(2px, -2px);
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* ---------- Footer ---------- */
+.footer-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size 600ms var(--ease-out),
+    color 400ms;
+}
+.footer-link:hover {
+  background-size: 100% 1px;
+}
+.footer-wordmark {
+  color: var(--ivory);
+  -webkit-mask-image: linear-gradient(to bottom, #000 15%, rgba(0, 0, 0, 0.12) 100%);
+  mask-image: linear-gradient(to bottom, #000 15%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+/* ---------- Buttons ----------
+ * .btn: pill with a rolling label, a fill that rises on hover and the arrow
+ * in its own chip. Variants set the colours through custom properties.
+ * .btn-round: the same treatment for icon-only buttons (prev/next, close).
+ */
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-border: transparent;
+  --btn-fill: var(--gold);
+  --btn-fill-fg: var(--ink);
+  --chip-bg: var(--paper);
+  --chip-fg: var(--ink);
+  --chip-hover-bg: var(--ink);
+  --chip-hover-fg: var(--paper);
+  --btn-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+  padding: 0 6px 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--btn-border);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 600ms var(--btn-ease),
+    border-color 600ms var(--btn-ease),
+    scale 300ms var(--ease-out);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px -10%;
+  z-index: -1;
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  background: var(--btn-fill);
+  transform: translateY(102%);
+  transition:
+    transform 700ms var(--btn-ease),
+    border-radius 700ms var(--btn-ease);
+}
+.btn-label {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+.btn-text {
+  position: relative;
+  display: block;
+  transition: transform 700ms var(--btn-ease);
+}
+.btn-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.btn-chip {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  transition:
+    background-color 600ms var(--btn-ease),
+    color 600ms var(--btn-ease);
+}
+.btn-chip svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 700ms var(--ease-spring);
+}
+.btn-plain {
+  padding-right: 24px;
+}
+.btn-sm {
+  height: 44px;
+  gap: 12px;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.btn-sm .btn-chip {
+  width: 32px;
+  height: 32px;
+}
+.btn-sm.btn-plain {
+  padding-right: 18px;
+}
+.btn-round {
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 16px;
+}
+.btn-outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: rgba(22, 20, 18, 0.18);
+  --btn-fill: var(--ink);
+  --btn-fill-fg: var(--paper);
+  --chip-bg: var(--ink);
+  --chip-fg: var(--paper);
+  --chip-hover-bg: var(--gold);
+  --chip-hover-fg: var(--ink);
+}
+.btn-light {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  --btn-fill: var(--gold);
+  --btn-fill-fg: var(--ink);
+  --chip-bg: var(--ink);
+  --chip-fg: var(--paper);
+  --chip-hover-bg: var(--ink);
+  --chip-hover-fg: var(--gold);
+}
+.btn-glass {
+  --btn-bg: rgba(255, 255, 255, 0.08);
+  --btn-fg: #fff;
+  --btn-border: rgba(255, 255, 255, 0.22);
+  --btn-fill: var(--paper);
+  --btn-fill-fg: var(--ink);
+  --chip-bg: var(--paper);
+  --chip-fg: var(--ink);
+  --chip-hover-bg: var(--ink);
+  --chip-hover-fg: var(--paper);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (hover: hover) {
+  :is(.btn:hover, .btn-host:hover .btn) {
+    color: var(--btn-fill-fg);
+    border-color: var(--btn-fill);
+  }
+  :is(.btn:hover, .btn-host:hover .btn)::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+  :is(.btn:hover, .btn-host:hover .btn) .btn-text {
+    transform: translateY(-100%);
+  }
+  :is(.btn:hover, .btn-host:hover .btn) .btn-chip {
+    background: var(--chip-hover-bg);
+    color: var(--chip-hover-fg);
+  }
+  :is(.btn:hover, .btn-host:hover .btn) .btn-chip svg {
+    transform: rotate(45deg);
+  }
+}
+.btn:active {
+  scale: 0.97;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before,
+  .btn-text,
+  .btn-chip svg {
+    transition-duration: 1ms;
+  }
 }
 
 /* ---------- Hero slideshow ---------- */

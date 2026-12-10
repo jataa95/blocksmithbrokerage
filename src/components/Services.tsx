@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { services } from "@/lib/content";
 import { FadeUp, MaskText } from "./Reveal";
+import { Button } from "./Button";
 
 /** Editorial service rows that open to reveal scope and imagery on hover. */
 export function Services({ showAll = false, title = "*Services*" }: { showAll?: boolean; title?: string }) {
@@ -80,9 +80,9 @@ export function Services({ showAll = false, title = "*Services*" }: { showAll?: 
                           </li>
                         ))}
                       </ul>
-                      <Link href="/contact" className="capsule self-start text-accent hover:bg-accent hover:text-white">
+                      <Button href="/contact" variant="outline" size="sm" className="self-start">
                         Enquire
-                      </Link>
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -93,9 +93,9 @@ export function Services({ showAll = false, title = "*Services*" }: { showAll?: 
       </ul>
       {!showAll && (
         <div className="mt-10">
-          <Link href="/services" className="capsule text-accent hover:bg-accent hover:text-white">
+          <Button href="/services" variant="outline">
             How we work
-          </Link>
+          </Button>
         </div>
       )}
     </section>

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { brand } from "@/lib/content";
 import { listings } from "@/lib/listings";
-import { ArrowUpRight } from "./Reveal";
+import { ButtonInner, buttonClass } from "./Button";
 
 const field =
   "w-full border-b border-line bg-transparent py-3 text-[16px] outline-none transition-colors placeholder:text-ink/35 focus:border-ink";
@@ -74,8 +74,8 @@ export function ContactForm() {
         <textarea name="message" rows={4} className={`${field} resize-none`} placeholder="Tell us what you’re looking for" />
       </label>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button type="submit" className="capsule h-12 border-ink bg-ink px-6 text-[13px] text-white hover:bg-white hover:text-ink">
-          Send enquiry <ArrowUpRight className="size-4" />
+        <button type="submit" className={buttonClass({ variant: "solid" })}>
+          <ButtonInner>Send enquiry</ButtonInner>
         </button>
         <p className="text-[13px] text-ink/60" aria-live="polite">
           {sent ? "Your email app should now be open with your enquiry ready to send." : "We usually reply within one working day."}

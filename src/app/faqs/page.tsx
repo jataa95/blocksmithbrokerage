@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/Closing";
 import { PageHero } from "@/components/PageHero";
-import { Faq } from "@/components/Voices";
+import { FaqBrowser } from "@/components/Faq";
+import { faqs } from "@/lib/content";
+import { jsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: "Answers to common questions about buying, paying for and reselling property with Blocsmith.",
+  description:
+    "Answers to common questions about buying, payment, title documents and working with Blocsmith in Lagos.",
 };
 
 export default function FaqsPage() {
@@ -17,7 +20,19 @@ export default function FaqsPage() {
         intro="What clients ask us most about buying, payment and resale. Can’t find your answer? Just ask."
         image="/images/interior-chandelier.webp"
       />
-      <Faq />
+      <FaqBrowser />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        })}
+      />
       <Cta />
     </main>
   );

@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { ListingGrid } from "@/components/Listings";
 import { Logo } from "@/components/Logo";
 import { PropertyGallery } from "@/components/PropertyGallery";
-import { ArrowUpRight, FadeUp, MaskText } from "@/components/Reveal";
+import { FadeUp, MaskText } from "@/components/Reveal";
 import { brand } from "@/lib/content";
-import { getListing, listings } from "@/lib/listings";
+import { getListing, latestListings, listings } from "@/lib/listings";
 import { absoluteUrl, jsonLd } from "@/lib/site";
+import { Button } from "@/components/Button";
 
 export function generateStaticParams() {
   return listings.map((l) => ({ slug: l.slug }));
@@ -40,7 +41,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
     ["Status", l.status],
     ["Reference", l.ref],
   ];
-  const others = listings.filter((o) => o.slug !== l.slug);
+  const others = latestListings.filter((o) => o.slug !== l.slug).slice(0, 3);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "RealEstateListing",
@@ -117,15 +118,14 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
           )}
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/contact" className="capsule h-12 border-ink bg-ink px-6 text-[13px] text-white hover:bg-white hover:text-ink">
-              Arrange a viewing <ArrowUpRight className="size-4" />
-            </Link>
-            <a
+            <Button href="/contact">Arrange a viewing</Button>
+            <Button
               href={`mailto:${brand.email}?subject=${encodeURIComponent(`Enquiry: ${l.name}, ${l.location} (${l.ref})`)}`}
-              className="capsule h-12 px-6 text-[13px] text-ink hover:bg-ink hover:text-white"
+              variant="outline"
+              plain
             >
               Email about this home
-            </a>
+            </Button>
           </div>
           <Link href="/listings" className="mt-8 inline-block text-[13px] text-ink/60 underline underline-offset-4 hover:text-ink">
             ← All listings
@@ -162,11 +162,11 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
       <section className="bg-accent px-2 pb-[8vw] pt-[8vw] text-white">
         <div className="mb-10 flex items-end justify-between gap-6 px-2 sm:px-4">
           <MaskText as="h2" text={"More *homes.*"} className="t-h2" />
-          <Link href="/listings" className="capsule border-white/40 hover:bg-white hover:text-accent">
-            All listings <ArrowUpRight className="size-3.5" />
-          </Link>
+          <Button href="/listings" variant="glass" size="sm">
+            All listings
+          </Button>
         </div>
-        <ListingGrid items={others} />
+        <ListingGrid items={others} columns={3} />
       </section>
     </main>
   );

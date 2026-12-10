@@ -4,7 +4,7 @@ import { Listings } from "@/components/Listings";
 import { Services } from "@/components/Services";
 import { Showcase } from "@/components/Showcase";
 import { Statement } from "@/components/Statement";
-import { Testimonials } from "@/components/Voices";
+import { FaqPreview } from "@/components/Faq";
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
       <Showcase />
       <Listings />
       <Services />
-      <Testimonials />
+      <FaqPreview />
       <Cta />
     </main>
   );

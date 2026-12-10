@@ -25,8 +25,6 @@ export type Listing = {
   priceNote?: string;
   /** Features as listed by the client. */
   features?: string[];
-  /** Walk-through video shown on the property page. */
-  video?: { src: string; poster: string };
   photos: Photo[];
 };
 
@@ -60,7 +58,6 @@ export const listings: Listing[] = [
       "20 hrs power supply",
       "Good road and drainage",
     ],
-    video: { src: "/videos/ajah-3-bed-terrace-duplex.mp4", poster: "/videos/ajah-3-bed-terrace-duplex-poster.webp" },
     photos: [
       { src: "/images/listings/ajah-3-bed-terrace-duplex/01.webp", width: 1200, height: 1600, alt: "Front elevation with carport and balcony" },
       { src: "/images/listings/ajah-3-bed-terrace-duplex/02.webp", width: 1200, height: 1600, alt: "Estate street with terrace homes" },

@@ -40,7 +40,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
             <button
               type="button"
               onClick={() => setOpen(i)}
-              className="photo group relative block w-full overflow-hidden"
+              className="group relative block w-full overflow-hidden bg-ivory"
               aria-label={`View photo ${i + 1} of ${photos.length}: ${p.alt}`}
             >
               <Image
@@ -50,7 +50,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
                 height={p.height}
                 preload={i === 0}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="h-auto w-full group-hover:scale-[1.03]"
+                className="h-auto w-full transition-transform duration-[1200ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
               />
               <span className="t-micro absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1.5 text-white opacity-0 backdrop-blur-sm transition-opacity duration-500 group-hover:opacity-100">
                 {p.alt}

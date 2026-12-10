@@ -11,11 +11,11 @@ type Token = { type: "word"; text: string } | { type: "icon"; src: string };
 // Inline photo "pills" sit inside the sentence like illustrations.
 const statement: (string | { icon: string })[] = [
   "At Blocsmith, we believe real estate is more than property — it’s about building lasting value, one block at a time.",
-  { icon: "/images/interior-chandelier.jpg" },
+  { icon: "/images/interior-chandelier.webp" },
   "Based in Lagos, we connect individuals, families and investors with exceptional homes",
-  { icon: "/images/interior-kitchen-island.jpg" },
+  { icon: "/images/interior-kitchen-island.webp" },
   "and commercial spaces. Guided by trust, transparency and tailored service, we stay with you at every step —",
-  { icon: "/images/interior-bath-marble.jpg" },
+  { icon: "/images/interior-bath-marble.webp" },
   "whether you’re buying, leasing or investing.",
 ];
 
@@ -42,7 +42,7 @@ export function Statement({ link = true }: { link?: boolean }) {
     <section className="bg-white px-4 pb-[12vw] pt-[8vw] sm:px-6">
       <div className="grid gap-8 md:grid-cols-[22%_1fr]">
         <h2 className="t-label flex items-center gap-4 text-ink/70 md:pt-4">
-          <span className="h-px w-10 bg-ink/20" />
+          <span className="h-px w-10 bg-gold" />
           Who we are
         </h2>
         <p ref={textRef} className="t-statement max-w-[1100px]">
@@ -100,7 +100,7 @@ function Stat({ value, suffix, label, delay }: { value: number; suffix: string; 
     <div ref={ref}>
       <p className="t-h3 tabular-nums text-accent">
         {n}
-        {suffix}
+        <span className="text-gold">{suffix}</span>
       </p>
       <p className="t-label mt-3 text-ink/60">{label}</p>
     </div>

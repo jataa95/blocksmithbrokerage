@@ -9,13 +9,13 @@ export function ListingCard({ listing: l, dark = true, index = 0 }: { listing: L
   return (
     <FadeUp delay={(index % 4) * 90}>
       <Link href={`/listings/${l.slug}`} className="group block" aria-label={`${l.name}, ${l.location}, ${l.price} — view property`}>
-        <div className="photo relative aspect-[3/4] overflow-hidden">
+        <div className="relative aspect-[3/4] overflow-hidden bg-ivory">
           <Image
             src={flyer.src}
             alt={`${l.name} in ${l.location} — ${l.price}`}
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out)] group-hover:scale-[1.04]"
           />
           <span className="t-micro absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1.5 text-white backdrop-blur-sm">
             {l.photos.length} photos
@@ -27,7 +27,9 @@ export function ListingCard({ listing: l, dark = true, index = 0 }: { listing: L
               {l.ref} · {l.status}
             </p>
             <h3 className="mt-1.5 text-[clamp(20px,1.6vw,26px)] font-semibold leading-tight tracking-[-0.03em]">{l.name}</h3>
-            <p className={`mt-1 text-[13px] ${dark ? "text-white/60" : "text-ink/60"}`}>{l.location}</p>
+            <p className={`mt-1 text-[13px] ${dark ? "text-white/60" : "text-ink/60"}`}>
+              {l.location} · {l.beds} bed {l.type.toLowerCase()}
+            </p>
           </div>
           <div className="flex shrink-0 items-center gap-2 pt-5">
             <span className="text-[clamp(20px,1.6vw,26px)] font-semibold tracking-[-0.03em]">{l.price}</span>
@@ -56,7 +58,7 @@ export function Listings() {
   return (
     <section className="relative bg-accent pb-[8vw] pt-[10vw] text-white">
       <div className="flex flex-col justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-end">
-        <MaskText text={"Featured\nresidences."} className="t-display" />
+        <MaskText text={"Featured\n*residences.*"} className="t-display" />
         <FadeUp className="max-w-[340px] text-[15px] leading-relaxed text-white/70">
           Current homes across Lekki, each with Governor’s Consent and building approval.
         </FadeUp>

@@ -15,7 +15,7 @@ export default function FaqsPage() {
         label="FAQs"
         title="Questions"
         intro="What clients ask us most about buying, payment and resale. Can’t find your answer? Just ask."
-        image="/images/interior-chandelier.jpg"
+        image="/images/interior-chandelier.webp"
       />
       <Faq />
       <Cta />

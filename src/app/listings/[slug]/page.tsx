@@ -8,6 +8,7 @@ import { PropertyGallery } from "@/components/PropertyGallery";
 import { ArrowUpRight, FadeUp, MaskText } from "@/components/Reveal";
 import { brand } from "@/lib/content";
 import { getListing, listings } from "@/lib/listings";
+import { absoluteUrl, jsonLd } from "@/lib/site";
 
 export function generateStaticParams() {
   return listings.map((l) => ({ slug: l.slug }));
@@ -40,9 +41,29 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
     ["Reference", l.ref],
   ];
   const others = listings.filter((o) => o.slug !== l.slug);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    name: `${l.name}, ${l.location}`,
+    url: absoluteUrl(`/listings/${l.slug}`),
+    image: l.photos.slice(0, 6).map((p) => absoluteUrl(p.src)),
+    description: [l.headline, ...(l.features ?? [])].filter(Boolean).join(". "),
+    offers: {
+      "@type": "Offer",
+      price: l.priceValue,
+      priceCurrency: "NGN",
+      availability: "https://schema.org/InStock",
+    },
+    about: {
+      "@type": "SingleFamilyResidence",
+      numberOfBedrooms: l.beds,
+      address: { "@type": "PostalAddress", addressLocality: l.location, addressRegion: "Lagos", addressCountry: "NG" },
+    },
+  };
 
   return (
     <main className="bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <div className="flex items-center gap-6 px-4 pt-6 sm:px-6 sm:pt-7">
         <Link href="/" aria-label={`${brand.legalName} — home`}>
           <Logo tone="dark" className="h-11 sm:h-12" />
@@ -56,7 +77,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
       </div>
 
       <section className="grid gap-10 px-4 pb-[8vw] pt-10 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-[5vw]">
-        <FadeUp className="photo relative mx-auto aspect-[3/4] w-full max-w-[640px] overflow-hidden lg:sticky lg:top-6 lg:self-start">
+        <FadeUp className="relative mx-auto aspect-[3/4] w-full max-w-[640px] overflow-hidden lg:sticky lg:top-6 lg:self-start">
           <Image src={flyer.src} alt={`${l.name}, ${l.location} — ${flyer.alt.toLowerCase()}`} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
         </FadeUp>
 
@@ -115,7 +136,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
       {l.video && (
         <section className="px-4 pb-[8vw] sm:px-6" aria-labelledby="video-title">
           <div className="mb-10 border-t border-line pt-[6vw]">
-            <MaskText as="h2" id="video-title" text={"Walk\nthrough."} className="t-h2" />
+            <MaskText as="h2" id="video-title" text={"Walk\n*through.*"} className="t-h2" />
           </div>
           <video
             className="mx-auto block aspect-[9/16] h-[85svh] max-w-full bg-night object-contain"
@@ -130,7 +151,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
 
       <section className="px-4 pb-[10vw] sm:px-6" aria-labelledby="photos-title">
         <div className="mb-10 flex flex-col justify-between gap-6 border-t border-line pt-[6vw] md:flex-row md:items-end">
-          <MaskText as="h2" id="photos-title" text={"Inside this\nhome."} className="t-h2" />
+          <MaskText as="h2" id="photos-title" text={"Inside this\n*home.*"} className="t-h2" />
           <p className="max-w-[340px] text-[15px] leading-relaxed text-ink/70">
             {l.photos.length} photos. Select any photo to view it full size.
           </p>
@@ -140,7 +161,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
 
       <section className="bg-accent px-2 pb-[8vw] pt-[8vw] text-white">
         <div className="mb-10 flex items-end justify-between gap-6 px-2 sm:px-4">
-          <MaskText as="h2" text={"More homes."} className="t-h2" />
+          <MaskText as="h2" text={"More *homes.*"} className="t-h2" />
           <Link href="/listings" className="capsule border-white/40 hover:bg-white hover:text-accent">
             All listings <ArrowUpRight className="size-3.5" />
           </Link>

@@ -35,10 +35,10 @@ export default function ServicesPage() {
         label="Services"
         title="What we do"
         intro="Sales, acquisitions, leasing and advisory — each handled personally, with deep knowledge of the Lagos market."
-        image="/images/hero-kitchen.jpg"
+        image="/images/hero-kitchen.webp"
       />
-      <Services showAll title={"Four ways\nwe help."} />
-      <Steps label="How we work" title={"From brief\nto keys."} items={process} dark />
+      <Services showAll title={"Four ways\nwe *help.*"} />
+      <Steps label="How we work" title={"From brief\nto *keys.*"} items={process} dark />
       <Cta />
     </main>
   );

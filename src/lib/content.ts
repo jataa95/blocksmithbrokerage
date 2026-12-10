@@ -15,30 +15,36 @@ export const brand = {
 };
 
 export const nav = [
-  { label: "Home", href: "/", image: "/images/interior-lounge.jpg" },
-  { label: "Listings", href: "/listings", image: "/images/listings/vgc-5-bed-luxury-duplex/02.jpg" },
-  { label: "Services", href: "/services", image: "/images/interior-kitchen.jpg" },
-  { label: "About", href: "/about", image: "/images/interior-chandelier.jpg" },
-  { label: "FAQs", href: "/faqs", image: "/images/interior-bath.jpg" },
-  { label: "Contact", href: "/contact", image: "/images/interior-pool.jpg" },
+  { label: "Home", href: "/", image: "/images/interior-lounge.webp" },
+  { label: "Listings", href: "/listings", image: "/images/listings/vgc-5-bed-luxury-duplex/02.webp" },
+  { label: "Services", href: "/services", image: "/images/interior-kitchen.webp" },
+  { label: "About", href: "/about", image: "/images/interior-chandelier.webp" },
+  { label: "FAQs", href: "/faqs", image: "/images/interior-bath.webp" },
+  { label: "Contact", href: "/contact", image: "/images/interior-pool.webp" },
 ];
 
 /**
- * Aerial hero video (e.g. Third Mainland Bridge). Drop an MP4 at
- * public/videos/hero-lagos.mp4 and set this to
- * { src: "/videos/hero-lagos.mp4", poster: "/images/hero-living.jpg" }.
- * While it is null the hero shows the photo slideshow below.
- * TODO(client): supply licensed aerial footage.
+ * Home hero film. `src` is played at native resolution inside an arched
+ * window; `ambient` is a tiny pre-blurred copy that fills the screen behind
+ * it; `listing` links the "Now showing" card to the home in the film.
+ * Set to null to fall back to the photo slideshow below.
  */
-export const heroVideo: { src: string; poster: string } | null = {
+export const heroVideo: {
+  src: string;
+  ambient: string;
+  poster: string;
+  listing: string;
+} | null = {
   src: "/videos/hero-ajah.mp4",
-  poster: "/videos/hero-ajah-poster.jpg",
+  ambient: "/videos/hero-ajah-ambient.mp4",
+  poster: "/videos/hero-ajah-poster.webp",
+  listing: "ajah-3-bed-terrace-duplex",
 };
 
 export const heroSlides = [
-  "/images/hero-living.jpg",
-  "/images/hero-lounge.jpg",
-  "/images/hero-kitchen.jpg",
+  "/images/hero-living.webp",
+  "/images/hero-lounge.webp",
+  "/images/hero-kitchen.webp",
 ];
 
 export const stats = [
@@ -60,7 +66,7 @@ export const services = [
       "Architectural photography & film",
       "Negotiation through to completion",
     ],
-    image: "/images/interior-double-height.jpg",
+    image: "/images/interior-double-height.webp",
   },
   {
     title: "Acquisitions",
@@ -74,7 +80,7 @@ export const services = [
       "Access to off-market stock",
       "Transaction management",
     ],
-    image: "/images/listing-tollgate-5bed-b.jpg",
+    image: "/images/listing-tollgate-5bed-b.webp",
   },
   {
     title: "Leasing",
@@ -88,7 +94,7 @@ export const services = [
       "Short-let & corporate lets",
       "Renewals & property management",
     ],
-    image: "/images/interior-living.jpg",
+    image: "/images/interior-living.webp",
   },
   {
     title: "Advisory",
@@ -102,7 +108,7 @@ export const services = [
       "Estate development advisory",
       "Portfolio review",
     ],
-    image: "/images/interior-kitchen-dark.jpg",
+    image: "/images/interior-kitchen-dark.webp",
   },
 ];
 

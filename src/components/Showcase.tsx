@@ -46,7 +46,8 @@ export function Showcase() {
     <section ref={outerRef} className="relative h-[260vh] bg-white" aria-labelledby="approach-label">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={copyRef} className="absolute inset-x-4 top-[8vh] sm:inset-x-6 md:left-[48%] md:right-[4vw] md:top-1/2 md:-translate-y-1/2">
-          <p id="approach-label" className="t-label mb-6 text-accent">
+          <p id="approach-label" className="t-label mb-6 flex items-center gap-4 text-accent">
+            <span className="h-px w-10 bg-gold" />
             The {brand.name} approach
           </p>
           <WordsIn
@@ -57,11 +58,11 @@ export function Showcase() {
 
         <div ref={frameRef} className="photo absolute inset-0 overflow-hidden will-change-[clip-path]">
           <div ref={imageRef} className="absolute inset-0 will-change-transform">
-            <Image src="/images/showcase-kitchen.jpg" alt="A modern kitchen with a fluted island and warm under-cabinet lighting" fill sizes="100vw" className="object-cover" />
+            <Image src="/images/showcase-kitchen.webp" alt="A modern kitchen with a fluted island and warm under-cabinet lighting" fill sizes="100vw" className="object-cover" />
           </div>
           <div className="absolute inset-0 bg-black/25" />
           <div ref={finalRef} className="absolute inset-0 grid place-items-center px-6 text-center text-white opacity-0">
-            <p className="t-display max-w-[14ch]">Considered. Discreet. Exceptional.</p>
+            <p className="t-display t-accent max-w-[14ch] !font-normal">Considered. Discreet. Exceptional.</p>
           </div>
         </div>
       </div>

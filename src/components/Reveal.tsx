@@ -5,7 +5,15 @@ import { useInView } from "@/hooks/motion";
 
 type Tag = "h1" | "h2" | "h3" | "p" | "div" | "span";
 
-/** Heading whose lines slide up from behind a mask, one after another. */
+/** Renders `*word*` spans of a line as italic serif accents. */
+function Accented({ line }: { line: string }) {
+  return line.split("*").map((part, i) => (i % 2 ? <em key={i} className="t-accent">{part}</em> : part));
+}
+
+/**
+ * Heading whose lines slide up from behind a mask, one after another.
+ * `\n` breaks lines; `*word*` sets a word in the serif italic accent.
+ */
 export function MaskText({
   text,
   as = "h2",
@@ -25,10 +33,12 @@ export function MaskText({
   const Comp = as as ElementType;
   const lines = text.split("\n");
   return (
-    <Comp ref={ref} id={id} className={`${className} ${inView ? "is-in" : ""}`} aria-label={text.replace(/\n/g, " ")}>
+    <Comp ref={ref} id={id} className={`${className} ${inView ? "is-in" : ""}`} aria-label={text.replace(/\n/g, " ").replace(/\*/g, "")}>
       {lines.map((line, i) => (
         <span key={i} className="mask-line" aria-hidden="true">
-          <span style={{ "--d": `${delay + i * stagger}ms` } as CSSProperties}>{line}</span>
+          <span style={{ "--d": `${delay + i * stagger}ms` } as CSSProperties}>
+            <Accented line={line} />
+          </span>
         </span>
       ))}
     </Comp>

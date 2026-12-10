@@ -27,7 +27,7 @@ export function Cta() {
     <section className="relative z-10 bg-white" aria-labelledby="cta-title">
       <div className="grid items-center gap-12 px-4 pb-[6vw] pt-[8vw] sm:px-6 md:grid-cols-2">
         <div>
-          <MaskText as="h2" id="cta-title" text={"Right address.\nRight advice."} className="t-h2 text-accent" />
+          <MaskText as="h2" id="cta-title" text={"Right address.\n*Right advice.*"} className="t-h2 text-accent" />
           <FadeUp delay={200} className="mt-6 text-[15px] leading-relaxed text-accent">
             Tell us what you’re looking for.
             <br />
@@ -40,7 +40,7 @@ export function Cta() {
             href="/contact"
             className="group relative flex aspect-[3/4] w-[min(64vw,280px)] flex-col justify-between overflow-hidden rounded-[6px] bg-accent p-6 text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out [transform:perspective(900px)_rotateY(-14deg)_rotateX(6deg)_rotateZ(-4deg)]"
           >
-            <Image src="/images/interior-stairs.jpg" alt="" fill sizes="280px" className="object-cover opacity-25 mix-blend-luminosity" />
+            <Image src="/images/interior-stairs.webp" alt="" fill sizes="280px" className="object-cover opacity-25 mix-blend-luminosity" />
             <span className="relative t-micro">Private viewing</span>
             <span className="relative">
               <Logo className="h-14" />
@@ -78,13 +78,13 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-night pt-[12vw] text-white">
-      <Image src="/images/interior-hallway.jpg" alt="" fill sizes="100vw" className="object-cover opacity-20 grayscale" />
+      <Image src="/images/interior-hallway.webp" alt="" fill sizes="100vw" className="object-cover opacity-20 grayscale" />
       <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/70 to-night" />
 
       <div className="relative px-4 sm:px-6">
         <p className="t-micro text-white/70">Have something in mind?</p>
         <div className="mt-6 grid gap-10 md:grid-cols-[1.4fr_1fr]">
-          <MaskText as="h2" text={"Let’s find your\nnext address."} className="t-display !font-medium" />
+          <MaskText as="h2" text={"Let’s find your\n*next address.*"} className="t-display !font-medium" />
           <FadeUp delay={200} className="flex flex-col gap-5 text-[14px] md:pt-3">
             <p className="text-white/80">Sales, acquisitions, leasing and advisory across Lagos — handled personally.</p>
             <Link href="/contact" className="group inline-flex items-center gap-3 text-[15px]">

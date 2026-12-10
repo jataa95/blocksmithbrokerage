@@ -7,7 +7,7 @@ import { services } from "@/lib/content";
 import { FadeUp, MaskText } from "./Reveal";
 
 /** Editorial service rows that open to reveal scope and imagery on hover. */
-export function Services({ showAll = false, title = "Services" }: { showAll?: boolean; title?: string }) {
+export function Services({ showAll = false, title = "*Services*" }: { showAll?: boolean; title?: string }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (

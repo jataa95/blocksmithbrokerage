@@ -33,10 +33,10 @@ export default function AboutPage() {
         label="About Blocsmith"
         title="About us"
         intro="Building lasting value, one block at a time — for individuals, families and investors across Lagos."
-        image="/images/hero-living.jpg"
+        image="/images/hero-living.webp"
       />
       <Statement link={false} />
-      <Steps label="What we stand for" title={"Our\nprinciples."} items={values} />
+      <Steps label="What we stand for" title={"Our\n*principles.*"} items={values} />
       <Showcase />
       <Testimonials />
       <Cta />

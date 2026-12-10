@@ -16,7 +16,7 @@ export default function ContactPage() {
         label="Contact"
         title="Let’s talk"
         intro="Arrange a private viewing, or tell us what you’re looking for. We’ll take it from here."
-        image="/images/hero-living.jpg"
+        image="/images/hero-living.webp"
       />
       <section className="bg-white px-4 pb-[10vw] pt-[6vw] sm:px-6">
         <div className="grid gap-16 md:grid-cols-[32%_1fr]">

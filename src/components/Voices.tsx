@@ -13,11 +13,11 @@ export function Testimonials() {
     <section className="bg-ivory px-4 py-[10vw] sm:px-6" aria-labelledby="testimonials-label">
       <div className="grid gap-8 md:grid-cols-[22%_1fr]">
         <h2 id="testimonials-label" className="t-label flex items-center gap-4 text-ink/70 md:pt-4">
-          <span className="h-px w-10 bg-ink/20" />
+          <span className="h-px w-10 bg-gold" />
           Client words
         </h2>
         <figure className="max-w-[1100px]">
-          <div className="mb-8 flex gap-1 text-accent" aria-label="Rated 5 out of 5">
+          <div className="mb-8 flex gap-1 text-gold" aria-label="Rated 5 out of 5">
             {Array.from({ length: 5 }, (_, s) => (
               <svg key={s} viewBox="0 0 20 20" className="size-4 fill-current" aria-hidden="true">
                 <path d="m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z" />
@@ -75,7 +75,7 @@ export function Faq() {
     <section className="bg-white px-4 py-[10vw] sm:px-6">
       <div className="grid gap-10 md:grid-cols-[32%_1fr]">
         <div>
-          <MaskText text={"Questions,\nanswered."} className="t-h2 text-accent" />
+          <MaskText text={"Questions,\n*answered.*"} className="t-h2 text-accent" />
           <FadeUp className="mt-6 max-w-[300px] text-[15px] leading-relaxed text-ink/70" delay={150}>
             Quick answers to what clients ask us most. Can’t find yours? Just ask.
           </FadeUp>

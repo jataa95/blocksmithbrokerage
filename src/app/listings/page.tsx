@@ -16,12 +16,12 @@ export default function ListingsPage() {
         label="Listings · Lekki, Lagos"
         title="Residences"
         intro="Every home we represent is verified, titled and photographed in full. Search what’s available now, then step inside."
-        image="/images/hero-lounge.jpg"
+        image="/images/hero-lounge.webp"
       />
 
       <section className="bg-white px-4 pb-[10vw] pt-[6vw] sm:px-6">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <MaskText text={"Available\nnow."} className="t-h2" />
+          <MaskText text={"Available\n*now.*"} className="t-h2" />
           <FadeUp className="max-w-[340px] text-[15px] leading-relaxed text-ink/70">
             Each home comes with Governor’s Consent and building approval. Select a home to see every photo and its full
             details.

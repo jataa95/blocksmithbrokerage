@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/listings/[slug]">
   if (!l) return {};
   return {
     title: `${l.name}, ${l.location} — ${l.price}`,
-    description: `${l.beds} bedroom ${l.type.toLowerCase()} for sale in ${l.location}. ${l.title}. ${l.photos.length} photos.`,
+    description: `${l.beds} bedroom ${l.type.toLowerCase()} for sale in ${l.location}.${l.headline ? ` ${l.headline}.` : ""} ${l.title}. ${l.photos.length} photos.`,
     openGraph: { images: [l.photos[0].src] },
   };
 }
@@ -31,7 +31,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
 
   const flyer = l.photos[0];
   const facts = [
-    ["Price", l.price],
+    ["Price", l.priceNote ? `${l.price} (${l.priceNote.toLowerCase()})` : l.price],
     ["Bedrooms", String(l.beds)],
     ["Type", l.type],
     ["Location", l.location],
@@ -57,7 +57,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
 
       <section className="grid gap-10 px-4 pb-[8vw] pt-10 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-[5vw]">
         <FadeUp className="photo relative mx-auto aspect-[3/4] w-full max-w-[640px] overflow-hidden lg:sticky lg:top-6 lg:self-start">
-          <Image src={flyer.src} alt={`${l.name}, ${l.location} — listing flyer`} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <Image src={flyer.src} alt={`${l.name}, ${l.location} — ${flyer.alt.toLowerCase()}`} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
         </FadeUp>
 
         <div className="lg:pt-6">
@@ -66,7 +66,11 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
           </p>
           <MaskText as="h1" text={l.name} className="t-h2 mt-4" />
           <p className="mt-3 text-[17px] text-ink/70">{l.location}</p>
-          <p className="mt-8 text-[clamp(44px,5vw,84px)] font-semibold leading-none tracking-[-0.05em]">{l.price}</p>
+          {l.headline && <p className="mt-2 text-[15px] text-ink/60">{l.headline}</p>}
+          <p className="mt-8 text-[clamp(44px,5vw,84px)] font-semibold leading-none tracking-[-0.05em]">
+            {l.price}
+            {l.priceNote && <span className="ml-3 align-middle text-[15px] font-normal tracking-normal text-ink/50">{l.priceNote}</span>}
+          </p>
 
           <dl className="mt-10 border-t border-line">
             {facts.map(([k, v]) => (
@@ -76,6 +80,20 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
               </div>
             ))}
           </dl>
+
+          {l.features && (
+            <div className="mt-10">
+              <h2 className="t-label text-ink/50">Features</h2>
+              <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-2">
+                {l.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[9px] size-1 shrink-0 rounded-full bg-ink" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/contact" className="capsule h-12 border-ink bg-ink px-6 text-[13px] text-white hover:bg-white hover:text-ink">
@@ -93,6 +111,22 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
           </Link>
         </div>
       </section>
+
+      {l.video && (
+        <section className="px-4 pb-[8vw] sm:px-6" aria-labelledby="video-title">
+          <div className="mb-10 border-t border-line pt-[6vw]">
+            <MaskText as="h2" id="video-title" text={"Walk\nthrough."} className="t-h2" />
+          </div>
+          <video
+            className="mx-auto max-h-[85svh] w-full bg-night object-contain"
+            src={l.video.src}
+            poster={l.video.poster}
+            controls
+            playsInline
+            preload="metadata"
+          />
+        </section>
+      )}
 
       <section className="px-4 pb-[10vw] sm:px-6" aria-labelledby="photos-title">
         <div className="mb-10 flex flex-col justify-between gap-6 border-t border-line pt-[6vw] md:flex-row md:items-end">

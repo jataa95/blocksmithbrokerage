@@ -3,7 +3,7 @@ import Link from "next/link";
 import { listings, type Listing } from "@/lib/listings";
 import { ArrowUpRight, FadeUp, MaskText } from "./Reveal";
 
-/** One listing: its flyer, then reference, location and price. Opens the property page. */
+/** One listing: its cover photo, then reference, location and price. Opens the property page. */
 export function ListingCard({ listing: l, dark = true, index = 0 }: { listing: Listing; dark?: boolean; index?: number }) {
   const flyer = l.photos[0];
   return (

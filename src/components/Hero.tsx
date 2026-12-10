@@ -23,24 +23,21 @@ const BUFFER_TARGET_S = 6;
 type Phase = "loading" | "opening" | "ready";
 
 /**
- * Home hero. On landscape screens it is a split: copy and title on a dark
- * panel to the left, the film filling the right half at close to its native
- * resolution. On phones the film plays full-screen. On a first visit the film
- * starts as a small window — counting real buffer progress — then opens out
- * into place.
+ * Home hero. The film fills the screen behind the logo, copy and title. On a
+ * first visit a dark curtain shows the logo and a gold line that fills with
+ * real buffer progress, then lifts to reveal the film already playing.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<Phase>(heroVideo ? "loading" : "ready");
   const [slide, setSlide] = useState(0);
   const listing = heroVideo ? getListing(heroVideo.listing) : undefined;
 
-  // Preloader: count up against real buffering, then open the window.
+  // Preloader: fill the gold line against real buffering, then lift the curtain.
   useEffect(() => {
     if (!heroVideo) return;
     const video = videoRef.current;
@@ -78,11 +75,6 @@ export function Hero() {
         elapsed > MAX_LOAD_MS ? 1 : Math.min(elapsed / MIN_LOAD_MS, buffered());
       shown += (target - shown) * 0.07;
       if (target === 1 && shown > 0.995) shown = 1;
-      if (countRef.current)
-        countRef.current.textContent = String(Math.round(shown * 100)).padStart(
-          3,
-          "0",
-        );
       if (barRef.current) barRef.current.style.transform = `scaleX(${shown})`;
       if (shown < 1) {
         frame = requestAnimationFrame(tick);
@@ -97,7 +89,7 @@ export function Hero() {
           try {
             sessionStorage.setItem("bs:intro", "1");
           } catch {}
-        }, 1500),
+        }, 1700),
       );
     };
     frame = requestAnimationFrame(tick);
@@ -178,8 +170,9 @@ export function Hero() {
                     : "Property film"
                 }
               />
-              {/* Film plays at its true colour: only a low scrim under the title. */}
-              <div className="hero-scrim absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+              {/* Film plays at its true colour: only light scrims behind the logo and under the copy. */}
+              <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
             </div>
           </div>
         </>
@@ -204,71 +197,80 @@ export function Hero() {
         </div>
       )}
 
-      {/* Preloader chrome: count, progress rule and caption around the small window. */}
+      {/* Preloader: the logo and a gold line that fills as the film buffers, on a dark
+          curtain that lifts away to reveal the film already playing. */}
       {heroVideo && (
         <div
-          className="hero-loader pointer-events-none absolute inset-0 z-20"
+          className="hero-loader pointer-events-none absolute inset-0 z-20 grid place-items-center bg-night"
           aria-hidden="true"
         >
-          <p className="t-micro absolute left-1/2 top-8 hidden -translate-x-1/2 text-white/70 sm:block">
-            {brand.legalName}
-          </p>
-          <div className="absolute inset-x-4 bottom-[calc(5vw+28px)] flex items-end justify-between gap-6 sm:inset-x-6">
-            <p className="max-w-[220px] text-[12px] leading-snug text-white/60">
-              {listing ? (
-                <>
-                  Now showing
-                  <br />
-                  <span className="text-white">
-                    {listing.name}, {listing.location}
-                  </span>
-                </>
-              ) : (
-                brand.tagline
-              )}
-            </p>
-            <span
-              ref={countRef}
-              className="font-serif text-[clamp(64px,9vw,148px)] italic leading-[0.8] tabular-nums text-gold"
-            >
-              000
+          <div className="hero-loader-inner flex flex-col items-center">
+            <Logo className="h-16 sm:h-20" />
+            <span className="mt-10 block h-[2px] w-[min(260px,60vw)] overflow-hidden rounded-full bg-white/15">
+              <span
+                ref={barRef}
+                className="block h-full origin-left bg-gold"
+                style={{ transform: "scaleX(0)" }}
+              />
             </span>
+            <p className="t-micro mt-6 text-white/50">{brand.tagline}</p>
           </div>
-          <span className="absolute inset-x-0 bottom-0 h-px bg-white/10">
-            <span
-              ref={barRef}
-              className="block h-full origin-left scale-x-0 bg-gold"
-            />
-          </span>
         </div>
       )}
 
-      {/* Hero UI, revealed once the window has opened. On split screens it fills the left panel. */}
+      {/* Hero UI, revealed once the film has opened. */}
       <div className="hero-ui relative z-10 flex h-full flex-col justify-between">
-        <div className="px-4 pt-6 sm:px-6 sm:pt-7">
+        <div className="flex items-start justify-between px-4 pt-6 sm:px-6 sm:pt-7">
           <Link href="/" aria-label={`${brand.legalName} — home`}>
             <Logo className="h-11 sm:h-12" />
           </Link>
+          <p className="t-micro absolute left-1/2 top-9 hidden -translate-x-1/2 items-center gap-3 text-white/85 md:flex">
+            <span className="size-1.5 rounded-full bg-gold" />
+            {brand.tagline}
+          </p>
         </div>
 
-        <div className="hero-copy pb-[4vw]">
-          <div className="px-4 pb-6 sm:px-6">
-            <p className="t-micro hero-split-only mb-6 items-center gap-3 text-white/70">
-              <span className="size-1.5 rounded-full bg-gold" />
-              {brand.tagline}
-            </p>
-            <p className="max-w-[340px] text-[13px] leading-[1.5] text-white/85 lg:text-[15px]">
-              We broker, acquire and lease exceptional homes and commercial
-              spaces across Lagos.
-            </p>
-            <div className="hero-split-only mt-8 flex-wrap gap-3">
-              <Button href="/listings" variant="light">
-                View residences
-              </Button>
-              <Button href="/contact" variant="glass" plain>
-                Book a viewing
-              </Button>
+        <div className="pb-[4vw]">
+          <div className="flex items-end justify-between gap-6 px-4 pb-6 sm:px-6">
+            <div>
+              <p className="max-w-[340px] text-[13px] leading-[1.5] text-white/90 lg:text-[15px]">
+                We broker, acquire and lease exceptional homes and commercial
+                spaces across Lagos.
+              </p>
+              <div className="hero-wide-only mt-6 flex-wrap gap-3">
+                <Button href="/listings" variant="light">
+                  View residences
+                </Button>
+                <Button href="/contact" variant="glass" plain>
+                  Book a viewing
+                </Button>
+              </div>
             </div>
+            {listing && (
+              <Link
+                href={`/listings/${listing.slug}`}
+                className="hero-showing group shrink-0 items-center gap-4 rounded-full border border-white/20 bg-black/40 py-2 pl-2 pr-5 text-white backdrop-blur-md transition-colors duration-500 hover:bg-white hover:text-ink"
+              >
+                <span className="relative size-11 overflow-hidden rounded-full">
+                  <Image
+                    src={listing.photos[0].src}
+                    alt=""
+                    fill
+                    sizes="44px"
+                    className="object-cover"
+                  />
+                </span>
+                <span className="text-left">
+                  <span className="t-micro block text-gold">
+                    Now showing · {listing.ref}
+                  </span>
+                  <span className="mt-1 block text-[13px]">
+                    {listing.name}, {listing.area} · {listing.price}
+                  </span>
+                </span>
+                <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            )}
           </div>
           <div ref={titleRef} className="w-max will-change-transform">
             <h1 className="sr-only">Homes of distinction</h1>
@@ -286,32 +288,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      {listing && (
-        <Link
-          href={`/listings/${listing.slug}`}
-          className="hero-showing group z-10 items-center gap-4 rounded-full border border-white/20 bg-black/50 py-2 pl-2 pr-5 text-white backdrop-blur-md transition-colors duration-500 hover:bg-white hover:text-ink"
-        >
-          <span className="relative size-11 overflow-hidden rounded-full">
-            <Image
-              src={listing.photos[0].src}
-              alt=""
-              fill
-              sizes="44px"
-              className="object-cover"
-            />
-          </span>
-          <span className="text-left">
-            <span className="t-micro block text-gold">
-              Now showing · {listing.ref}
-            </span>
-            <span className="mt-1 block text-[13px]">
-              {listing.name}, {listing.area} · {listing.price}
-            </span>
-          </span>
-          <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </Link>
-      )}
 
       <div className="curve-up absolute -bottom-px left-0 z-10 h-[5vw] w-full bg-white" />
     </section>

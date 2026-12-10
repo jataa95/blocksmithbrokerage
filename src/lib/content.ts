@@ -24,10 +24,9 @@ export const nav = [
 ];
 
 /**
- * Home hero film. `src` plays at native resolution: in the right half of a
- * split hero on landscape screens, full-screen on phones. `listing` links the
- * "Now showing" card to the home in the film. Set to null to fall back to the
- * photo slideshow below.
+ * Home hero film, played full-screen. `listing` links the "Now showing" card
+ * to the home in the film. Set to null to fall back to the photo slideshow
+ * below. A landscape 1080p (or 4K) clip will look sharpest on desktop.
  */
 export const heroVideo: {
   src: string;

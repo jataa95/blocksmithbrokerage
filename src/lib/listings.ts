@@ -1,6 +1,6 @@
 /**
  * Current listings. Details come from the client's listing flyers; each
- * listing's first photo is its flyer. TODO(client): confirm availability and
+ * listing's first photo is its cover (the flyer, where there is one). TODO(client): confirm availability and
  * that the photo groupings below are correct.
  */
 
@@ -18,10 +18,68 @@ export type Listing = {
   price: string;
   priceValue: number;
   title: string;
+  /** Short line under the name, e.g. what makes the home stand out. */
+  headline?: string;
+  /** Qualifies the price, e.g. "Net". */
+  priceNote?: string;
+  /** Features as listed by the client. */
+  features?: string[];
+  /** Walk-through video shown on the property page. */
+  video?: { src: string; poster: string };
   photos: Photo[];
 };
 
 export const listings: Listing[] = [
+  {
+    slug: "ajah-3-bed-terrace-duplex",
+    ref: "BB-05",
+    name: "3 Bed Terrace Duplex",
+    area: "Ajah",
+    location: "Ajah, Lekki",
+    type: "Terrace duplex",
+    beds: 3,
+    status: "For sale",
+    price: "₦90M",
+    priceValue: 90_000_000,
+    priceNote: "Net",
+    title: "Building Approval / Governor’s Consent",
+    headline: "Brand new, with swimming pool & gym",
+    features: [
+      "3 bedrooms, all en-suite",
+      "Master bedroom with wardrobe",
+      "Open-plan kitchen",
+      "Modern kitchen appliances: oven, microwave, gas burner",
+      "Well-polished cabinets",
+      "Ample living area with chandelier",
+      "Modern interior design and well-detailed finishing",
+      "Modern sanitary ware",
+      "Balcony",
+      "Swimming pool & gym",
+      "2 car park spaces",
+      "20 hrs power supply",
+      "Good road and drainage",
+    ],
+    video: { src: "/videos/ajah-3-bed-terrace-duplex.mp4", poster: "/videos/ajah-3-bed-terrace-duplex-poster.jpg" },
+    photos: [
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/01.jpg", width: 1200, height: 1600, alt: "Front elevation with carport and balcony" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/02.jpg", width: 1200, height: 1600, alt: "Estate street with terrace homes" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/03.jpg", width: 1200, height: 1600, alt: "Swimming pool and deck" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/04.jpg", width: 1200, height: 1600, alt: "Swimming pool and glass-fronted gym" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/05.jpg", width: 1200, height: 1600, alt: "Open-plan kitchen with oven and microwave" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/06.jpg", width: 1200, height: 1600, alt: "Kitchen and dining area" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/07.jpg", width: 1200, height: 1600, alt: "Living area, staircase and front door" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/08.jpg", width: 1200, height: 1600, alt: "Bedroom" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/09.jpg", width: 1200, height: 1600, alt: "Master bedroom with wardrobe" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/10.jpg", width: 1200, height: 1600, alt: "Wardrobe" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/11.jpg", width: 1200, height: 1600, alt: "En-suite bathroom with shower" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/12.jpg", width: 1200, height: 1600, alt: "Bedroom with wardrobe" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/13.jpg", width: 1200, height: 1600, alt: "Bedroom with wardrobe" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/14.jpg", width: 1200, height: 1600, alt: "En-suite bathroom" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/15.jpg", width: 1200, height: 1600, alt: "En-suite bathroom" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/16.jpg", width: 1200, height: 1600, alt: "Balcony" },
+      { src: "/images/listings/ajah-3-bed-terrace-duplex/17.jpg", width: 1200, height: 1600, alt: "Estate sports court" },
+    ],
+  },
   {
     slug: "vgc-5-bed-luxury-duplex",
     ref: "BB-01",

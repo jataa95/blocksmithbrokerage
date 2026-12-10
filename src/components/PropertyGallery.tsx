@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { Photo } from "@/lib/listings";
 import { lockScroll } from "./SmoothScroll";
 
-/** A property's photos (flyer first) in a masonry grid, with a full-screen viewer. */
+/** A property's photos (cover first) in a masonry grid, with a full-screen viewer. */
 export function PropertyGallery({ photos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState<number | null>(null);
 

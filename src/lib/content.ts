@@ -30,7 +30,10 @@ export const nav = [
  * While it is null the hero shows the photo slideshow below.
  * TODO(client): supply licensed aerial footage.
  */
-export const heroVideo: { src: string; poster: string } | null = null;
+export const heroVideo: { src: string; poster: string } | null = {
+  src: "/videos/hero-ajah.mp4",
+  poster: "/videos/hero-ajah-poster.jpg",
+};
 
 export const heroSlides = [
   "/images/hero-living.jpg",

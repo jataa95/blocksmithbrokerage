@@ -8,6 +8,7 @@ const areas = ["All areas", ...Array.from(new Set(listings.map((l) => l.area)))]
 const bedOptions = ["Any", ...Array.from(new Set(listings.map((l) => l.beds))).sort().map(String)];
 const maxPrices = [
   { label: "Any price", value: Infinity },
+  { label: "Up to ₦100M", value: 100_000_000 },
   { label: "Up to ₦300M", value: 300_000_000 },
   { label: "Up to ₦500M", value: 500_000_000 },
   { label: "Up to ₦600M", value: 600_000_000 },

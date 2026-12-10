@@ -45,7 +45,21 @@ ffmpeg -i source.mp4 -an -c:v libx264 -profile:v high -preset slower -tune film 
 
 Set `heroVideo` to `null` to go back to the photo slideshow. Keep hero videos short (10–20s), silent and under ~10 MB.
 
+## FAQs
+
+FAQs live in `faqs` in `src/lib/content.ts`, each with a topic (`faqCategories`). Questions marked `home: true`
+also appear in the short list on the home page; the FAQs page shows them all, with topic filters and search.
+
+## Buttons
+
+Use `<Button href variant>` from `src/components/Button.tsx` for links that look like buttons (`solid`, `outline`,
+`light` for dark backgrounds, `glass` for secondary actions on dark backgrounds). For a `<button>`, give it
+`buttonClass({...})` and put `<ButtonInner>` inside.
+
 ## Listings
+
+Homes are shown newest first by reference (`latestListings`: BB-05 before BB-04). The home page features the
+three newest; `/listings` has every home with search, area, bedroom and budget filters and a grid or list view.
 
 Listings and their photos live in `src/lib/listings.ts`; each listing's photos are in
 `public/images/listings/<slug>/`, with the cover (a clean exterior, no text) as `01.webp`.

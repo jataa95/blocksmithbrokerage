@@ -2,56 +2,95 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { brand } from "@/lib/content";
+import { useEffect, useState } from "react";
+import { brand, nav } from "@/lib/content";
+import { latestListings } from "@/lib/listings";
+import { useInView } from "@/hooks/motion";
+import { Button } from "./Button";
 import { ArrowUpRight, FadeUp, MaskText } from "./Reveal";
 import { Logo } from "./Logo";
 import { RippleText } from "./RippleText";
 
-export function Cta() {
-  const cardRef = useRef<HTMLAnchorElement>(null);
+const tel = `tel:${brand.phone.replace(/[^+\d]/g, "")}`;
 
-  const onMove = (e: PointerEvent) => {
-    const card = cardRef.current;
-    if (!card || e.pointerType !== "mouse") return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = `perspective(900px) rotateY(${x * 18}deg) rotateX(${-y * 14}deg) rotateZ(-4deg)`;
-  };
-  const onLeave = () => {
-    if (cardRef.current) cardRef.current.style.transform = "";
-  };
+const promises = [
+  "Title documents shared upfront",
+  "Private, discreet viewings",
+  "One adviser, start to finish",
+];
+
+/** Closing call to action: a full-bleed photo card with the two ways to get in touch. */
+export function Cta() {
+  const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.2 });
 
   return (
-    <section className="relative z-10 bg-white" aria-labelledby="cta-title">
-      <div className="grid items-center gap-12 px-4 pb-[6vw] pt-[8vw] sm:px-6 md:grid-cols-2">
-        <div>
-          <MaskText as="h2" id="cta-title" text={"Right address.\n*Right advice.*"} className="t-h2 text-accent" />
-          <FadeUp delay={200} className="mt-6 text-[15px] leading-relaxed text-accent">
-            Tell us what you’re looking for.
-            <br />
-            We’ll take it from here.
-          </FadeUp>
+    <section
+      className="bg-white px-2 pb-2 pt-[6vw] sm:px-4 sm:pb-4"
+      aria-labelledby="cta-title"
+    >
+      <div
+        ref={ref}
+        className="relative isolate flex min-h-[min(92svh,860px)] flex-col justify-between overflow-hidden rounded-[28px] bg-night p-5 text-white sm:p-8 md:p-10"
+      >
+        <Image
+          src="/images/interior-lounge.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className={`-z-10 object-cover transition-transform duration-[2400ms] ease-[var(--ease-out)] ${inView ? "scale-100" : "scale-110"}`}
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/45 to-black/35" />
+
+        <div className="flex items-start justify-between gap-6">
+          <p className="t-micro flex items-center gap-3 text-white/85">
+            <span className="size-1.5 rounded-full bg-gold" />
+            Private consultation
+          </p>
+          <p className="t-micro text-right text-white/60">
+            <LagosTime />
+          </p>
         </div>
-        <div className="flex justify-center md:justify-end md:pr-[6vw]" onPointerMove={onMove} onPointerLeave={onLeave}>
-          <Link
-            ref={cardRef}
-            href="/contact"
-            className="group relative flex aspect-[3/4] w-[min(64vw,280px)] flex-col justify-between overflow-hidden rounded-[6px] bg-accent p-6 text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out [transform:perspective(900px)_rotateY(-14deg)_rotateX(6deg)_rotateZ(-4deg)]"
-          >
-            <Image src="/images/interior-stairs.webp" alt="" fill sizes="280px" className="object-cover opacity-25 mix-blend-luminosity" />
-            <span className="relative t-micro">Private viewing</span>
-            <span className="relative">
-              <Logo className="h-14" />
-              <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-2 text-[12px] transition-colors group-hover:bg-white group-hover:text-accent">
-                Book a viewing <ArrowUpRight className="size-3.5" />
-              </span>
-            </span>
-          </Link>
+
+        <div className="mt-24 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <MaskText
+              as="h2"
+              id="cta-title"
+              text={"Right address.\n*Right advice.*"}
+              className="t-display"
+            />
+            <FadeUp
+              delay={200}
+              className="mt-6 max-w-[420px] text-[15px] leading-relaxed text-white/75"
+            >
+              Tell us what you’re looking for — area, size, budget and timing.
+              We’ll take it from there.
+            </FadeUp>
+            <FadeUp delay={300} className="mt-8 flex flex-wrap gap-3">
+              <Button href="/contact" variant="light">
+                Book a private viewing
+              </Button>
+              <Button href={tel} variant="glass" plain>
+                {`Call ${brand.phone}`}
+              </Button>
+            </FadeUp>
+          </div>
+
+          <ul className="grid gap-px overflow-hidden rounded-[20px] border border-white/15 bg-white/15 backdrop-blur-md lg:w-[340px]">
+            {promises.map((p, i) => (
+              <li
+                key={p}
+                className="flex items-center gap-4 bg-night/40 px-5 py-4 text-[14px]"
+              >
+                <span className="font-serif text-[20px] italic text-gold">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div className="curve-down absolute -bottom-[5vw] left-0 h-[5vw] w-full bg-white" />
     </section>
   );
 }
@@ -70,94 +109,142 @@ function LagosTime() {
     const id = setInterval(update, 15000);
     return () => clearInterval(id);
   }, []);
-  return <span suppressHydrationWarning>Local time {time || "--:--"} WAT</span>;
+  return <span suppressHydrationWarning>Lagos {time || "--:--"} WAT</span>;
+}
+
+function FooterColumn({
+  title,
+  children,
+  className = "",
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <p className="t-micro text-white/45">{title}</p>
+      <ul className="mt-5 flex flex-col gap-3 text-[15px]">{children}</ul>
+    </div>
+  );
 }
 
 export function Footer() {
   const [sent, setSent] = useState(false);
 
   return (
-    <footer className="relative overflow-hidden bg-night pt-[12vw] text-white">
-      <Image src="/images/interior-hallway.webp" alt="" fill sizes="100vw" className="object-cover opacity-20 grayscale" />
-      <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/70 to-night" />
-
-      <div className="relative px-4 sm:px-6">
-        <p className="t-micro text-white/70">Have something in mind?</p>
-        <div className="mt-6 grid gap-10 md:grid-cols-[1.4fr_1fr]">
-          <MaskText as="h2" text={"Let’s find your\n*next address.*"} className="t-display !font-medium" />
-          <FadeUp delay={200} className="flex flex-col gap-5 text-[14px] md:pt-3">
-            <p className="text-white/80">Sales, acquisitions, leasing and advisory across Lagos — handled personally.</p>
-            <Link href="/contact" className="group inline-flex items-center gap-3 text-[15px]">
-              Start a conversation
-              <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    <footer className="relative overflow-hidden rounded-t-[28px] bg-night text-white">
+      <div className="px-4 pt-16 sm:px-6 md:pt-24">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link href="/" aria-label={`${brand.legalName} — home`}>
+              <Logo className="h-12" />
             </Link>
-            <div className="flex flex-col gap-1 text-[13px] text-white/60">
-              <a href={`mailto:${brand.email}`} className="hover:text-white">
-                {brand.email}
-              </a>
-              <a href={`tel:${brand.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white">
-                {brand.phone}
-              </a>
-              <span>{brand.address}</span>
-            </div>
+            <p className="t-lead mt-8 max-w-[22ch] text-white/90">
+              Exceptional homes and spaces across{" "}
+              <em className="t-accent">Lagos.</em>
+            </p>
+
             <form
-              className="mt-2 flex max-w-[380px] items-center border-b border-white/30 focus-within:border-white"
+              className="mt-10 max-w-[420px]"
               onSubmit={(e) => {
                 e.preventDefault();
-                // TODO: connect to the client's newsletter provider.
+                // TODO(client): connect to the newsletter provider.
                 setSent(true);
               }}
             >
-              <label htmlFor="newsletter" className="sr-only">
-                Email address
+              <label htmlFor="newsletter" className="t-micro text-white/45">
+                Market insights, monthly
               </label>
-              <input
-                id="newsletter"
-                type="email"
-                required
-                placeholder={sent ? "Thank you — you’re subscribed." : "Market insights, monthly. Your email"}
-                className="w-full bg-transparent py-3 text-[14px] outline-none placeholder:text-white/50"
-              />
-              <button type="submit" aria-label="Subscribe" className="p-2">
-                <ArrowUpRight className="size-4 rotate-45" />
-              </button>
+              <div className="mt-4 flex h-14 items-center rounded-full border border-white/15 bg-white/[0.04] pl-5 pr-1.5 transition-colors focus-within:border-white/40">
+                <input
+                  id="newsletter"
+                  type="email"
+                  required
+                  disabled={sent}
+                  placeholder={
+                    sent
+                      ? "Thank you — you’re subscribed."
+                      : "Your email address"
+                  }
+                  className="w-full bg-transparent text-[14px] outline-none placeholder:text-white/45"
+                />
+                <button
+                  type="submit"
+                  aria-label="Subscribe"
+                  disabled={sent}
+                  className="btn btn-light btn-round !size-11 shrink-0"
+                >
+                  <ArrowUpRight className="size-4" />
+                </button>
+              </div>
             </form>
-          </FadeUp>
-        </div>
+          </div>
 
-        <div className="mt-[8vw] flex flex-col justify-between gap-6 border-t border-white/15 pt-6 text-[12px] text-white/60 sm:flex-row">
-          <p>
-            Based in Lagos.
-            <br />
-            Advising worldwide.
-          </p>
-          <div className="flex gap-6">
-            <a href="#top" className="inline-flex items-center gap-1 hover:text-white">
-              Back to top <ArrowUpRight className="size-3" />
-            </a>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:col-span-7">
+            <FooterColumn title="Explore">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="footer-link">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </FooterColumn>
+            <FooterColumn title="Featured homes">
+              {latestListings.slice(0, 3).map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/listings/${l.slug}`} className="footer-link">
+                    {l.name}
+                  </Link>
+                  <span className="mt-0.5 block text-[12px] text-white/45">
+                    {l.area} · {l.price}
+                  </span>
+                </li>
+              ))}
+            </FooterColumn>
+            <FooterColumn title="Contact" className="col-span-2 sm:col-span-1">
+              <li>
+                <a href={`mailto:${brand.email}`} className="footer-link">
+                  {brand.email}
+                </a>
+              </li>
+              <li>
+                <a href={tel} className="footer-link">
+                  {brand.phone}
+                </a>
+              </li>
+              <li className="text-white/60">{brand.address}</li>
+            </FooterColumn>
           </div>
         </div>
       </div>
 
       <RippleText
         text={brand.name.toUpperCase()}
-        className="relative mt-[4vw] block whitespace-nowrap text-center text-[17.5vw] font-semibold leading-[0.8] tracking-[-0.06em]"
+        className="footer-wordmark mt-20 block whitespace-nowrap text-center text-[17.5vw] font-semibold leading-[0.8] tracking-[-0.06em] md:mt-28"
         strength={0.12}
       />
 
-      <div className="relative flex flex-col gap-3 px-4 pb-6 pt-8 text-[11px] text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <span>© 2026 {brand.legalName}</span>
-        {/* One row on phones; spreads into the parent row on larger screens. */}
-        <div className="flex items-center justify-between gap-4 sm:contents">
-          <span className="flex gap-4 sm:gap-5">
+      <div className="flex flex-col gap-5 border-t border-white/10 px-4 py-6 text-[12px] text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <span>© 2026 {brand.legalName}. All rights reserved.</span>
+        <div className="flex items-center justify-between gap-6">
+          <span className="flex gap-5">
+            {/* TODO(client): link the privacy policy and terms once written. */}
             <a href="#" className="hover:text-white">
-              Privacy Policy
+              Privacy
             </a>
             <a href="#" className="hover:text-white">
-              Terms of Service
+              Terms
             </a>
           </span>
-          <LagosTime />
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="btn btn-glass btn-round !size-10"
+          >
+            <ArrowUpRight className="size-4 -rotate-45" />
+          </a>
         </div>
       </div>
     </footer>

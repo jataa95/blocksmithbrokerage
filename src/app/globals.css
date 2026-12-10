@@ -266,6 +266,57 @@ input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
 }
 
+/* ---------- Menu overlay ---------- */
+.menu-panel {
+  clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+  transition: clip-path 900ms cubic-bezier(0.76, 0, 0.24, 1) 150ms;
+}
+.menu-panel.is-open {
+  clip-path: inset(0 0 0 0 round 0);
+  transition-delay: 0ms;
+}
+.menu-label {
+  transform: translate3d(0, 110%, 0);
+  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.menu-fade {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+}
+.is-open .menu-label {
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+.is-open .menu-fade {
+  opacity: 1;
+  transform: none;
+  transition-duration: 900ms;
+  transition-delay: var(--d, 0ms);
+}
+/* Hovering one link dims the others. */
+@media (hover: hover) {
+  .menu-list:hover .menu-link {
+    opacity: 0.35;
+  }
+  .menu-list .menu-link {
+    transition: opacity 400ms var(--ease-out);
+  }
+  .menu-list .menu-link:hover,
+  .menu-list .menu-link:focus-visible {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-label,
+  .menu-fade {
+    transition-duration: 1ms;
+  }
+}
+
 /* ---------- Footer ---------- */
 .footer-link {
   background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;

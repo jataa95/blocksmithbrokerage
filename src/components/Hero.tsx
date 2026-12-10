@@ -20,6 +20,9 @@ const MAX_LOAD_MS = 8000;
 /** Seconds of film that must be buffered before the preloader fades. */
 const BUFFER_TARGET_S = 6;
 
+/** Must match the `.hero-frame` media query in globals.css. */
+const WIDE_QUERY = "(min-width: 768px) and (min-aspect-ratio: 3/4)";
+
 type Phase = "loading" | "opening" | "ready";
 
 /**
@@ -34,6 +37,10 @@ export function Hero() {
   const titleRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>(heroVideo ? "loading" : "ready");
   const [slide, setSlide] = useState(0);
+  const backdropRef = useRef<HTMLVideoElement>(null);
+  // Landscape screens: the portrait film plays framed at near its true size,
+  // over a blurred copy of itself, instead of being stretched edge to edge.
+  const [wide, setWide] = useState(false);
   const listing = heroVideo ? getListing(heroVideo.listing) : undefined;
 
   // Preloader: hold the logo until enough of the film has buffered, then fade to the hero.
@@ -96,6 +103,39 @@ export function Hero() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!heroVideo) return;
+    const mq = matchMedia(WIDE_QUERY);
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Keep the blurred backdrop in step with the framed film.
+  useEffect(() => {
+    const film = videoRef.current;
+    const back = backdropRef.current;
+    if (!wide || !film || !back) return;
+    const sync = () => {
+      if (Math.abs(back.currentTime - film.currentTime) > 0.25)
+        back.currentTime = film.currentTime;
+      if (film.paused !== back.paused) {
+        if (film.paused) back.pause();
+        else back.play().catch(() => {});
+      }
+    };
+    sync();
+    film.addEventListener("timeupdate", sync);
+    film.addEventListener("play", sync);
+    film.addEventListener("pause", sync);
+    return () => {
+      film.removeEventListener("timeupdate", sync);
+      film.removeEventListener("play", sync);
+      film.removeEventListener("pause", sync);
+    };
+  }, [wide]);
+
   // The site-wide film grain greys the footage slightly, so lift it while the hero is on screen.
   useEffect(() => {
     const section = sectionRef.current;
@@ -149,22 +189,39 @@ export function Hero() {
         <>
           <div ref={windowRef} className="hero-window">
             <div className="hero-window-inner">
-              <video
-                ref={videoRef}
-                className="absolute inset-0 size-full object-cover"
-                src={heroVideo.src}
-                poster={heroVideo.poster}
-                muted
-                loop
-                playsInline
-                autoPlay
-                preload="auto"
-                aria-label={
-                  listing
-                    ? `Film of ${listing.name}, ${listing.location}`
-                    : "Property film"
-                }
-              />
+              {wide && (
+                <video
+                  ref={backdropRef}
+                  className="hero-backdrop"
+                  src={heroVideo.src}
+                  poster={heroVideo.poster}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              )}
+              <div className="hero-frame">
+                <video
+                  ref={videoRef}
+                  className="hero-film"
+                  src={heroVideo.src}
+                  poster={heroVideo.poster}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  preload="auto"
+                  aria-label={
+                    listing
+                      ? `Film of ${listing.name}, ${listing.location}`
+                      : "Property film"
+                  }
+                />
+                <span className="hero-frame-line" aria-hidden="true" />
+              </div>
               {/* Film plays at its true colour: only light scrims behind the logo and under the copy. */}
               <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />

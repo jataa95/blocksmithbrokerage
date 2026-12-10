@@ -59,6 +59,7 @@ export const listings: Listing[] = [
       "20 hrs power supply",
       "Good road and drainage",
     ],
+    video: { src: "/videos/ajah-3-bed-terrace-duplex.mp4", poster: "/videos/ajah-3-bed-terrace-duplex-poster.jpg" },
     photos: [
       { src: "/images/listings/ajah-3-bed-terrace-duplex/01.jpg", width: 1200, height: 1600, alt: "Front elevation with carport and balcony" },
       { src: "/images/listings/ajah-3-bed-terrace-duplex/02.jpg", width: 1200, height: 1600, alt: "Estate street with terrace homes" },

@@ -118,7 +118,7 @@ export default async function ListingPage({ params }: PageProps<"/listings/[slug
             <MaskText as="h2" id="video-title" text={"Walk\nthrough."} className="t-h2" />
           </div>
           <video
-            className="mx-auto max-h-[85svh] w-full bg-night object-contain"
+            className="mx-auto block aspect-[9/16] h-[85svh] max-w-full bg-night object-contain"
             src={l.video.src}
             poster={l.video.poster}
             controls

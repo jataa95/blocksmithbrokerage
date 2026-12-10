@@ -24,8 +24,9 @@ Photography is the client's own (`public/images`); listing exteriors are cropped
 
 ## Hero video
 
-To use an aerial video in the home hero, add an MP4 (1080p, 10–20s, under ~10 MB, no audio) at
-`public/videos/hero-lagos.mp4` and set `heroVideo` in `src/lib/content.ts`. Until then the hero shows a photo slideshow.
+The home hero plays `public/videos/hero-ajah.mp4` (the first 16s of the Ajah walk-through, muted), set by
+`heroVideo` in `src/lib/content.ts`. Set `heroVideo` to `null` to go back to the photo slideshow. Keep hero videos
+short (10–20s), silent and under ~10 MB.
 
 ## Listings
 

@@ -481,17 +481,6 @@ input[type="search"]::-webkit-search-cancel-button {
   animation: kenburns 7s var(--ease-out) both;
 }
 
-/* ---------- Custom cursor ---------- */
-.has-brand-cursor,
-.has-brand-cursor * {
-  cursor: none !important;
-}
-.has-brand-cursor input,
-.has-brand-cursor textarea,
-.has-brand-cursor select {
-  cursor: text !important;
-}
-
 /* ---------- Curved section edges ---------- */
 .curve-up {
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;

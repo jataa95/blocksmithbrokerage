@@ -13,31 +13,30 @@ import { RippleText } from "./RippleText";
 import { lockScroll } from "./SmoothScroll";
 
 const SLIDE_MS = 5200;
-/** The preloader never finishes sooner than this, so the count reads as deliberate. */
-const MIN_LOAD_MS = 1900;
+/** The preloader always shows the logo for at least this long, so it never flickers. */
+const MIN_LOAD_MS = 1400;
 /** …and never holds the visitor longer than this, however slow the network. */
 const MAX_LOAD_MS = 8000;
-/** Seconds of film that must be buffered before the window opens. */
+/** Seconds of film that must be buffered before the preloader fades. */
 const BUFFER_TARGET_S = 6;
 
 type Phase = "loading" | "opening" | "ready";
 
 /**
  * Home hero. The film fills the screen behind the logo, copy and title. On a
- * first visit a dark curtain shows the logo and a gold line that fills with
- * real buffer progress, then lifts to reveal the film already playing.
+ * first visit the logo shows on a dark screen until the film has buffered,
+ * then fades away to reveal the film already playing.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<Phase>(heroVideo ? "loading" : "ready");
   const [slide, setSlide] = useState(0);
   const listing = heroVideo ? getListing(heroVideo.listing) : undefined;
 
-  // Preloader: fill the gold line against real buffering, then lift the curtain.
+  // Preloader: hold the logo until enough of the film has buffered, then fade to the hero.
   useEffect(() => {
     if (!heroVideo) return;
     const video = videoRef.current;
@@ -54,7 +53,6 @@ export function Hero() {
 
     lockScroll(true);
     const start = performance.now();
-    let shown = 0;
     let frame = 0;
     const timers: ReturnType<typeof setTimeout>[] = [];
 
@@ -71,12 +69,9 @@ export function Hero() {
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      const target =
-        elapsed > MAX_LOAD_MS ? 1 : Math.min(elapsed / MIN_LOAD_MS, buffered());
-      shown += (target - shown) * 0.07;
-      if (target === 1 && shown > 0.995) shown = 1;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${shown})`;
-      if (shown < 1) {
+      const ready =
+        elapsed > MAX_LOAD_MS || (elapsed > MIN_LOAD_MS && buffered() >= 1);
+      if (!ready) {
         frame = requestAnimationFrame(tick);
         return;
       }
@@ -89,7 +84,7 @@ export function Hero() {
           try {
             sessionStorage.setItem("bs:intro", "1");
           } catch {}
-        }, 1700),
+        }, 1000),
       );
     };
     frame = requestAnimationFrame(tick);
@@ -197,24 +192,13 @@ export function Hero() {
         </div>
       )}
 
-      {/* Preloader: the logo and a gold line that fills as the film buffers, on a dark
-          curtain that lifts away to reveal the film already playing. */}
+      {/* Preloader: just the logo on a dark screen, which fades away to the film. */}
       {heroVideo && (
         <div
           className="hero-loader pointer-events-none absolute inset-0 z-20 grid place-items-center bg-night"
           aria-hidden="true"
         >
-          <div className="hero-loader-inner flex flex-col items-center">
-            <Logo className="h-16 sm:h-20" />
-            <span className="mt-10 block h-[2px] w-[min(260px,60vw)] overflow-hidden rounded-full bg-white/15">
-              <span
-                ref={barRef}
-                className="block h-full origin-left bg-gold"
-                style={{ transform: "scaleX(0)" }}
-              />
-            </span>
-            <p className="t-micro mt-6 text-white/50">{brand.tagline}</p>
-          </div>
+          <Logo className="hero-loader-logo h-14 sm:h-16" />
         </div>
       )}
 

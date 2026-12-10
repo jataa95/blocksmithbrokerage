@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Instrument_Serif, Inter_Tight } from "next/font/google";
 import { Footer } from "@/components/Closing";
-import { Cursor } from "@/components/Cursor";
 import { Intro } from "@/components/Intro";
 import { Menu } from "@/components/Menu";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -66,7 +65,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <OjdznCredit from="blocksmithbrokerage" />
         <SmoothScroll />
-        <Cursor />
       </body>
     </html>
   );

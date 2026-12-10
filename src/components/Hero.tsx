@@ -120,6 +120,22 @@ export function Hero() {
     };
   }, []);
 
+  // The site-wide film grain greys the footage slightly, so lift it while the hero is on screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const root = document.documentElement;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) root.dataset.hero = "";
+      else delete root.dataset.hero;
+    });
+    io.observe(section);
+    return () => {
+      io.disconnect();
+      delete root.dataset.hero;
+    };
+  }, []);
+
   // Photo slideshow fallback when there is no film.
   useEffect(() => {
     if (heroVideo) return;
@@ -152,7 +168,7 @@ export function Hero() {
     >
       {heroVideo ? (
         <>
-          {/* Blurred, slightly saturated copy of the film fills the screen behind the window. */}
+          {/* Blurred copy of the film fills the screen behind the window. */}
           <div className="hero-ambient absolute inset-0" aria-hidden="true">
             <video
               ref={ambientRef}
@@ -164,8 +180,7 @@ export function Hero() {
               autoPlay
               preload="auto"
             />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(12,11,10,.55)_70%)]" />
-            <div className="absolute inset-0 bg-night/35" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(12,11,10,.35)_75%)]" />
           </div>
 
           <div ref={windowRef} className="hero-window">
@@ -182,7 +197,8 @@ export function Hero() {
                 preload="auto"
                 aria-label={listing ? `Film of ${listing.name}, ${listing.location}` : "Property film"}
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45" />
+              {/* Film plays at its true colour: only a low scrim under the title. */}
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
               <span className="hero-window-rule" aria-hidden="true" />
             </div>
           </div>

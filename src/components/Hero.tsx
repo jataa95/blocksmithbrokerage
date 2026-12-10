@@ -282,7 +282,7 @@ export function Hero() {
               <RippleText
                 as="span"
                 text="distinction"
-                className="font-serif normal-case italic tracking-[-0.02em]"
+                className="font-serif normal-case italic tracking-[-0.02em] text-[#d8bf91]"
               />
             </div>
           </div>

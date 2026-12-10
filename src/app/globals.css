@@ -510,7 +510,11 @@ input[type="search"]::-webkit-search-cancel-button {
   display: none;
 }
 
-/* ---------- Home hero: arched film window + preloader ---------- */
+/* ---------- Home hero: film + preloader ----------
+ * Phones and portrait screens: the film fills the hero.
+ * Landscape screens ("split"): copy on the left, the film fills the right
+ * half at close to its native 720p, so it is never blown up into blur.
+ */
 .hero-window {
   position: absolute;
   inset: 0;
@@ -527,43 +531,45 @@ input[type="search"]::-webkit-search-cancel-button {
 .hero-window-inner video {
   transition: transform 1800ms cubic-bezier(0.76, 0, 0.24, 1);
 }
-.hero-window-rule {
+.hero-split-only,
+.hero-showing {
   display: none;
 }
-@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
-  /* Landscape screens: the portrait film sits in an arch at (or below) its
-     native size, so it is never upscaled into blur. */
-  .hero-window {
-    inset: 9svh auto auto 50%;
-    height: min(80svh, 1000px);
-    aspect-ratio: 9 / 16;
-    margin-left: calc(min(80svh, 1000px) * -9 / 32);
-  }
-  .hero-window-inner {
-    border-radius: 50% 50% 6px 6px / 28.125% 28.125% 6px 6px;
-    box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.7);
-  }
-  .hero-window-rule {
-    display: block;
-    position: absolute;
-    inset: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 50% 50% 3px 3px / 28.125% 28.125% 3px 3px;
-  }
-}
-.hero-ambient,
-.hero-ui,
-.hero-loader {
-  transition: opacity 900ms var(--ease-out);
-}
-/* Sized so the full line fits the viewport: stacked on phones, one line from md. */
 .hero-title {
+  flex-direction: column;
+  align-items: flex-start;
   font-size: clamp(56px, 19vw, 140px);
 }
-@media (min-width: 768px) {
-  .hero-title {
-    font-size: min(10.8vw, 250px);
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .hero-window {
+    inset: 12px 12px 12px 50%;
   }
+  .hero-window-inner {
+    border-radius: 20px;
+  }
+  .hero-scrim {
+    display: none;
+  }
+  .hero-ui {
+    width: 50%;
+  }
+  .hero-split-only {
+    display: flex;
+  }
+  .hero-showing {
+    display: flex;
+    position: absolute;
+    right: 36px;
+    bottom: calc(5vw + 28px);
+  }
+  .hero-title {
+    font-size: min(7.4vw, 16svh);
+  }
+}
+.hero-ui,
+.hero-showing,
+.hero-loader {
+  transition: opacity 900ms var(--ease-out);
 }
 .hero-title > span {
   display: inline-block;
@@ -580,28 +586,25 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 48px;
 }
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  /* Starts as a small window in the centre of the screen, then slides into the right half. */
   .hero[data-phase="loading"] .hero-window {
-    transform: scale(0.34);
-  }
-  .hero[data-phase="loading"] .hero-window-inner {
-    border-radius: 50% 50% 6px 6px / 28.125% 28.125% 6px 6px;
+    transform: translateX(-50%) scale(0.42);
   }
 }
 .hero[data-phase="loading"] .hero-window-inner video {
   transform: scale(1.3);
 }
-.hero[data-phase="loading"] .hero-ambient,
-.hero[data-phase="loading"] .hero-ui {
+.hero[data-phase="loading"] :is(.hero-ui, .hero-showing) {
   opacity: 0;
 }
 .hero[data-phase="loading"] .hero-title > span {
   transform: translate3d(0, 105%, 0);
 }
-.hero[data-phase="opening"] .hero-ambient {
-  transition-delay: 500ms;
-}
 .hero[data-phase="opening"] .hero-ui {
   transition-delay: 700ms;
+}
+.hero[data-phase="opening"] .hero-showing {
+  transition-delay: 1100ms;
 }
 .hero[data-phase="opening"] .hero-title > span {
   transition-delay: 800ms;
@@ -617,14 +620,17 @@ input[type="search"]::-webkit-search-cancel-button {
 .no-intro .hero .hero-loader {
   display: none;
 }
-.no-intro .hero[data-phase="loading"] :is(.hero-window, .hero-window-inner, .hero-window-inner video, .hero-ambient, .hero-ui, .hero-title > span) {
+.no-intro .hero[data-phase="loading"] :is(.hero-window, .hero-window-inner, .hero-window-inner video, .hero-ui, .hero-showing, .hero-title > span) {
   transform: none;
   opacity: 1;
   transition: none;
 }
-@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+.no-intro .hero[data-phase="loading"] .hero-window-inner {
+  border-radius: 0;
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
   .no-intro .hero[data-phase="loading"] .hero-window-inner {
-    border-radius: 0;
+    border-radius: 20px;
   }
 }
 

@@ -24,19 +24,17 @@ export const nav = [
 ];
 
 /**
- * Home hero film. `src` is played at native resolution inside an arched
- * window; `ambient` is a tiny pre-blurred copy that fills the screen behind
- * it; `listing` links the "Now showing" card to the home in the film.
- * Set to null to fall back to the photo slideshow below.
+ * Home hero film. `src` plays at native resolution: in the right half of a
+ * split hero on landscape screens, full-screen on phones. `listing` links the
+ * "Now showing" card to the home in the film. Set to null to fall back to the
+ * photo slideshow below.
  */
 export const heroVideo: {
   src: string;
-  ambient: string;
   poster: string;
   listing: string;
 } | null = {
   src: "/videos/hero-ajah.mp4",
-  ambient: "/videos/hero-ajah-ambient.mp4",
   poster: "/videos/hero-ajah-poster.webp",
   listing: "ajah-3-bed-terrace-duplex",
 };

@@ -268,7 +268,7 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${name} — photo ${index + 1} of ${n}`}
-      className={`fixed inset-0 z-[80] flex flex-col bg-night/[0.97] text-white transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[80] flex flex-col bg-night text-white transition-opacity duration-300 ${
         closing ? "opacity-0" : "animate-[lightboxIn_400ms_var(--ease-out)]"
       }`}
     >
@@ -336,22 +336,27 @@ function Lightbox({
             aria-hidden="true"
           />
         ))}
-        <button
-          type="button"
-          aria-label="Previous photo"
-          onClick={() => go(index - 1)}
-          className="btn btn-glass btn-round absolute left-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          aria-label="Next photo"
-          onClick={() => go(index + 1)}
-          className="btn btn-glass btn-round absolute right-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex"
-        >
-          →
-        </button>
+        {/* .btn sets position: relative, so each arrow sits in its own positioned wrapper. */}
+        <div className="absolute left-2 top-1/2 z-10 -translate-y-1/2 sm:left-5">
+          <button
+            type="button"
+            aria-label="Previous photo"
+            onClick={() => go(index - 1)}
+            className="btn btn-glass btn-round lightbox-arrow"
+          >
+            <Chevron className="rotate-180" />
+          </button>
+        </div>
+        <div className="absolute right-2 top-1/2 z-10 -translate-y-1/2 sm:right-5">
+          <button
+            type="button"
+            aria-label="Next photo"
+            onClick={() => go(index + 1)}
+            className="btn btn-glass btn-round lightbox-arrow"
+          >
+            <Chevron />
+          </button>
+        </div>
       </div>
 
       <p className="px-4 pt-3 text-center text-[13px] text-white/80 sm:hidden">
@@ -415,6 +420,23 @@ function ExpandIcon() {
       aria-hidden="true"
     >
       <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" />
+    </svg>
+  );
+}
+
+function Chevron({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`relative size-5 ${className}`}
+    >
+      <path d="M9 5l7 7-7 7" />
     </svg>
   );
 }

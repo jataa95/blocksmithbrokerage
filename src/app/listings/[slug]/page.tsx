@@ -27,7 +27,19 @@ export async function generateMetadata({
   return {
     title: `${l.name}, ${l.location} — ${l.price}`,
     description: `${l.beds} bedroom ${l.type.toLowerCase()} for sale in ${l.location}.${l.headline ? ` ${l.headline}.` : ""} ${l.title}. ${l.photos.length} photos.`,
-    openGraph: { images: [l.photos[0].src] },
+    alternates: { canonical: `/listings/${l.slug}` },
+    openGraph: {
+      url: `/listings/${l.slug}`,
+      images: [
+        {
+          url: `/og/${l.slug}.jpg`,
+          width: 1200,
+          height: 630,
+          alt: `${l.name}, ${l.location}`,
+        },
+      ],
+    },
+    twitter: { images: [`/og/${l.slug}.jpg`] },
   };
 }
 

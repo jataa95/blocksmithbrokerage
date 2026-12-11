@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { brand, faqCategories, faqs, type FaqCategory } from "@/lib/content";
+import { brand, phoneHref, faqCategories, faqs, type FaqCategory } from "@/lib/content";
 import { Button } from "./Button";
 import { FadeUp, MaskText } from "./Reveal";
 
@@ -204,14 +204,15 @@ export function FaqBrowser() {
               <Button href="/contact" variant="light">
                 Ask a question
               </Button>
-              <Button
-                href={`tel:${brand.phone.replace(/[^+\d]/g, "")}`}
-                variant="glass"
-                size="sm"
-                plain
-              >
-                {brand.phone}
-              </Button>
+              {phoneHref && brand.phone ? (
+                <Button href={phoneHref} variant="glass" size="sm" plain>
+                  {brand.phone}
+                </Button>
+              ) : (
+                <Button href={`mailto:${brand.email}`} variant="glass" size="sm" plain>
+                  {brand.email}
+                </Button>
+              )}
             </div>
           </div>
         </aside>

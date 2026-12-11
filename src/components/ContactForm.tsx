@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { brand } from "@/lib/content";
+import { sendEnquiry, type EnquiryResult } from "@/lib/enquiry";
 import { listings } from "@/lib/listings";
 import { ButtonInner, buttonClass } from "./Button";
 
@@ -9,44 +10,73 @@ const field =
   "w-full border-b border-line bg-transparent py-3 text-[16px] outline-none transition-colors placeholder:text-ink/35 focus:border-ink";
 
 /**
- * Enquiry form. Until a form backend is connected it opens the visitor's
- * email app with the enquiry filled in. TODO(client): connect a form service.
+ * Enquiry form. Sends through /api/enquiry; until the email service is set
+ * up it opens the visitor's email app with the enquiry filled in.
  */
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | EnquiryResult>(
+    "idle",
+  );
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const subject = `Enquiry: ${d.get("interest")}${d.get("listing") ? ` — ${d.get("listing")}` : ""}`;
+    const form = e.currentTarget;
+    const d = Object.fromEntries(
+      [...new FormData(form)].map(([k, v]) => [k, String(v)]),
+    );
+    const subject = `Enquiry: ${d.interest}${d.listing ? ` — ${d.listing}` : ""}`;
     const body = [
-      `Name: ${d.get("name")}`,
-      `Email: ${d.get("email")}`,
-      `Phone: ${d.get("phone") || "—"}`,
-      `Interested in: ${d.get("interest")}`,
-      d.get("listing") ? `Listing: ${d.get("listing")}` : "",
+      `Name: ${d.name}`,
+      `Email: ${d.email}`,
+      `Phone: ${d.phone || "—"}`,
+      `Interested in: ${d.interest}`,
+      d.listing ? `Listing: ${d.listing}` : "",
       "",
-      String(d.get("message") || ""),
+      d.message || "",
     ]
       .filter((l) => l !== "")
       .join("\n");
-    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setStatus("sending");
+    const result = await sendEnquiry(
+      { kind: "enquiry", ...d },
+      { subject, body },
+    );
+    setStatus(result);
+    if (result === "sent") form.reset();
   };
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="relative grid gap-6 sm:grid-cols-2">
       <label className="block">
         <span className="t-label text-ink/60">Name</span>
-        <input name="name" required autoComplete="name" className={field} placeholder="Your full name" />
+        <input
+          name="name"
+          required
+          autoComplete="name"
+          className={field}
+          placeholder="Your full name"
+        />
       </label>
       <label className="block">
         <span className="t-label text-ink/60">Email</span>
-        <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@example.com" />
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          className={field}
+          placeholder="you@example.com"
+        />
       </label>
       <label className="block">
         <span className="t-label text-ink/60">Phone</span>
-        <input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+234" />
+        <input
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          className={field}
+          placeholder="+234"
+        />
       </label>
       <label className="block">
         <span className="t-label text-ink/60">I’m interested in</span>
@@ -59,11 +89,16 @@ export function ContactForm() {
         </select>
       </label>
       <label className="block sm:col-span-2">
-        <span className="t-label text-ink/60">A specific listing (optional)</span>
+        <span className="t-label text-ink/60">
+          A specific listing (optional)
+        </span>
         <select name="listing" className={field} defaultValue="">
           <option value="">None in particular</option>
           {listings.map((l) => (
-            <option key={l.slug} value={`${l.name}, ${l.location} (${l.ref}, ${l.price})`}>
+            <option
+              key={l.slug}
+              value={`${l.name}, ${l.location} (${l.ref}, ${l.price})`}
+            >
               {l.ref} · {l.name}, {l.location} — {l.price}
             </option>
           ))}
@@ -71,14 +106,40 @@ export function ContactForm() {
       </label>
       <label className="block sm:col-span-2">
         <span className="t-label text-ink/60">Message</span>
-        <textarea name="message" rows={4} className={`${field} resize-none`} placeholder="Tell us what you’re looking for" />
+        <textarea
+          name="message"
+          rows={4}
+          className={`${field} resize-none`}
+          placeholder="Tell us what you’re looking for"
+        />
       </label>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button type="submit" className={buttonClass({ variant: "solid" })}>
+        {/* Honeypot for spam bots; hidden from people and screen readers. */}
+        <input
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute left-[-9999px] h-px w-px opacity-0"
+        />
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className={buttonClass({ variant: "solid" })}
+        >
           <ButtonInner>Send enquiry</ButtonInner>
         </button>
         <p className="text-[13px] text-ink/60" aria-live="polite">
-          {sent ? "Your email app should now be open with your enquiry ready to send." : "We usually reply within one working day."}
+          {
+            {
+              idle: "We usually reply within one working day.",
+              sending: "Sending…",
+              sent: "Thank you. Your enquiry has reached us, and we’ll reply within one working day.",
+              "mail-app":
+                "Your email app should now be open with your enquiry ready to send.",
+              error: `Something went wrong. Please try again, or email ${brand.email}.`,
+            }[status]
+          }
         </p>
       </div>
     </form>

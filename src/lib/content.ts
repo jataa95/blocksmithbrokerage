@@ -10,9 +10,15 @@ export const brand = {
   tagline: "Luxury real estate · Lagos",
   // TODO(client): confirm contact details.
   email: "hello@blocsmithbrokerage.com",
-  phone: "+234 (0) 800 000 0000",
+  /** Shown as written, e.g. "+234 803 123 4567". Phone links and the call button stay hidden while this is null. */
+  phone: null as string | null,
   address: "Victoria Island, Lagos, Nigeria",
 };
+
+/** `tel:` link for the brand phone number, or null while no number is set. */
+export const phoneHref = brand.phone
+  ? `tel:${brand.phone.replace(/[^+\d]/g, "")}`
+  : null;
 
 export const nav = [
   { label: "Home", href: "/", image: "/images/interior-lounge.webp" },

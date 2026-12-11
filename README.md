@@ -27,8 +27,9 @@ Photography is the client's own (`public/images`), stored as WebP. Images are se
 display size (around 2000px on the long edge, quality 80) before adding them. Listing covers are clean exteriors
 cropped or retouched from the listing flyers, with no logo, price or text on them.
 
-Set `NEXT_PUBLIC_SITE_URL` to the live domain (for example `https://blocsmithbrokerage.com`) so share cards,
-the sitemap and structured data use it; on Vercel the production URL is used when it is not set.
+The site lives at https://www.blocsmithbrokerage.com (`PRODUCTION_URL` in `src/lib/site.ts`). Share cards, the
+sitemap, robots.txt and structured data use it on production builds; Vercel previews use their own URL.
+`NEXT_PUBLIC_SITE_URL` overrides both.
 
 ## Hero video
 

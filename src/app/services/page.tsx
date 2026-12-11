@@ -6,7 +6,9 @@ import { Steps } from "@/components/Steps";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Luxury sales, acquisitions, leasing and real estate advisory across Lagos.",
+  description:
+    "Luxury sales, acquisitions, leasing and real estate advisory across Lagos.",
+  alternates: { canonical: "/services" },
 };
 
 const process = [
@@ -38,7 +40,12 @@ export default function ServicesPage() {
         image="/images/hero-kitchen.webp"
       />
       <Services showAll title={"Four ways\nwe *help.*"} />
-      <Steps label="How we work" title={"From brief\nto *keys.*"} items={process} dark />
+      <Steps
+        label="How we work"
+        title={"From brief\nto *keys.*"}
+        items={process}
+        dark
+      />
       <Cta />
     </main>
   );

@@ -3,15 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { brand, nav } from "@/lib/content";
+import { brand, phoneHref, nav } from "@/lib/content";
+import { sendEnquiry } from "@/lib/enquiry";
 import { latestListings } from "@/lib/listings";
 import { useInView } from "@/hooks/motion";
 import { Button } from "./Button";
 import { ArrowUpRight, FadeUp, MaskText } from "./Reveal";
 import { Logo } from "./Logo";
 import { RippleText } from "./RippleText";
-
-const tel = `tel:${brand.phone.replace(/[^+\d]/g, "")}`;
 
 const promises = [
   "Title documents shared upfront",
@@ -70,9 +69,15 @@ export function Cta() {
               <Button href="/contact" variant="light">
                 Book a private viewing
               </Button>
-              <Button href={tel} variant="glass" plain>
-                {`Call ${brand.phone}`}
-              </Button>
+              {phoneHref ? (
+                <Button href={phoneHref} variant="glass" plain>
+                  {`Call ${brand.phone}`}
+                </Button>
+              ) : (
+                <Button href={`mailto:${brand.email}`} variant="glass" plain>
+                  Email us
+                </Button>
+              )}
             </FadeUp>
           </div>
 
@@ -147,10 +152,20 @@ export function Footer() {
 
             <form
               className="mt-10 max-w-[420px]"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                // TODO(client): connect to the newsletter provider.
-                setSent(true);
+                const email = String(
+                  new FormData(e.currentTarget).get("email"),
+                );
+                setSent(
+                  (await sendEnquiry(
+                    { kind: "newsletter", email },
+                    {
+                      subject: "Market insights sign-up",
+                      body: `Please add ${email} to the monthly market insights.`,
+                    },
+                  )) !== "error",
+                );
               }}
             >
               <label htmlFor="newsletter" className="t-micro text-white/45">
@@ -159,6 +174,7 @@ export function Footer() {
               <div className="mt-4 flex h-14 items-center rounded-full border border-white/15 bg-white/[0.04] pl-5 pr-1.5 transition-colors focus-within:border-white/40">
                 <input
                   id="newsletter"
+                  name="email"
                   type="email"
                   required
                   disabled={sent}
@@ -209,11 +225,13 @@ export function Footer() {
                   {brand.email}
                 </a>
               </li>
-              <li>
-                <a href={tel} className="footer-link">
-                  {brand.phone}
-                </a>
-              </li>
+              {phoneHref && (
+                <li>
+                  <a href={phoneHref} className="footer-link">
+                    {brand.phone}
+                  </a>
+                </li>
+              )}
               <li className="text-white/60">{brand.address}</li>
             </FooterColumn>
           </div>
@@ -230,13 +248,12 @@ export function Footer() {
         <span>© 2026 {brand.legalName}. All rights reserved.</span>
         <div className="flex items-center justify-between gap-6">
           <span className="flex gap-5">
-            {/* TODO(client): link the privacy policy and terms once written. */}
-            <a href="#" className="hover:text-white">
+            <Link href="/privacy" className="hover:text-white">
               Privacy
-            </a>
-            <a href="#" className="hover:text-white">
+            </Link>
+            <Link href="/terms" className="hover:text-white">
               Terms
-            </a>
+            </Link>
           </span>
           <a
             href="#top"

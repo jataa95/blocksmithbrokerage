@@ -29,7 +29,7 @@ export const organizationJsonLd = {
   url: siteUrl.toString(),
   logo: absoluteUrl("/logo-ink.png"),
   email: brand.email,
-  telephone: brand.phone,
+  ...(brand.phone ? { telephone: brand.phone } : {}),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Victoria Island, Lagos",

@@ -31,6 +31,25 @@ The site lives at https://www.blocsmithbrokerage.com (`PRODUCTION_URL` in `src/l
 sitemap, robots.txt and structured data use it on production builds; Vercel previews use their own URL.
 `NEXT_PUBLIC_SITE_URL` overrides both.
 
+## Enquiries, analytics and launch settings
+
+- **Enquiry and newsletter forms** post to `/api/enquiry`, which emails the brokerage through
+  [Resend](https://resend.com). Set these in Vercel → Settings → Environment Variables:
+  - `RESEND_API_KEY` (required; verify `blocsmithbrokerage.com` in Resend first)
+  - `ENQUIRY_TO` (optional, comma-separated inboxes; defaults to `brand.email`)
+  - `ENQUIRY_FROM` (optional; defaults to `Blocsmith Brokerage website <website@blocsmithbrokerage.com>`)
+
+  Until the key is set, the forms open the visitor's email app instead, so no enquiry is lost.
+- **Phone number**: `brand.phone` in `src/lib/content.ts`. While it is `null`, call buttons and
+  phone links are hidden.
+- **Share cards**: `public/og/default.jpg` and one per listing (`public/og/<slug>.jpg`). After adding
+  a listing, run `node scripts/og-images.mjs` (needs ImageMagick).
+- **Analytics**: Vercel Web Analytics (`@vercel/analytics`); enable it in the Vercel project's
+  Analytics tab.
+- **Privacy and terms** (`/privacy`, `/terms`) are a plain-language starting point; have a lawyer
+  review them.
+- `next.config.ts` adds security headers and sends `blocsmithbrokerage.com` to `www.`.
+
 ## Hero video
 
 The home hero plays `public/videos/hero-ajah.mp4`, set by `heroVideo` in `src/lib/content.ts`. On first visit the logo shows on a dark

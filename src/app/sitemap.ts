@@ -10,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: item.href === "/" ? 1 : 0.7,
     })),
+    ...["/privacy", "/terms"].map((href) => ({
+      url: absoluteUrl(href),
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
     ...listings.map((l) => ({
       url: absoluteUrl(`/listings/${l.slug}`),
       changeFrequency: "weekly" as const,

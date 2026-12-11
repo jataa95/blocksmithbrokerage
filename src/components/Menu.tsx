@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { brand, nav } from "@/lib/content";
+import { brand, phoneHref, nav } from "@/lib/content";
 import { Logo } from "./Logo";
 import { Button } from "./Button";
 import { ArrowUpRight } from "./Reveal";
@@ -188,13 +188,17 @@ export function Menu() {
                 >
                   {brand.email}
                 </a>
-                <br />
-                <a
-                  href={`tel:${brand.phone.replace(/[^+\d]/g, "")}`}
-                  className="footer-link mt-1 inline-block text-white/85"
-                >
-                  {brand.phone}
-                </a>
+                {phoneHref && (
+                  <>
+                    <br />
+                    <a
+                      href={phoneHref}
+                      className="footer-link mt-1 inline-block text-white/85"
+                    >
+                      {brand.phone}
+                    </a>
+                  </>
+                )}
               </div>
               <div>
                 <p className="t-micro text-white/40">Office</p>

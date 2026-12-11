@@ -7,6 +7,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { jsonLd, organizationJsonLd, siteUrl } from "@/lib/site";
 import "./globals.css";
 import OjdznCredit from "../components/OjdznCredit";
+import { Analytics } from "@vercel/analytics/next";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -35,13 +36,22 @@ export const metadata: Metadata = {
   },
   description:
     "Luxury sales, acquisitions, leasing and advisory across Ikoyi, Lekki, Victoria Island and Banana Island.",
+  applicationName: "Blocsmith Brokerage",
   openGraph: {
     type: "website",
     siteName: "Blocsmith Brokerage",
     locale: "en_NG",
-    images: ["/images/hero-lounge.webp"],
+    images: [
+      {
+        url: "/og/default.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Blocsmith Brokerage — luxury real estate in Lagos",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og/default.jpg"] },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -53,10 +63,17 @@ const introScript = `try{if(sessionStorage.getItem('bs:intro')==='1'||matchMedia
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${interTight.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${interTight.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationJsonLd)} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLd(organizationJsonLd)}
+        />
       </head>
       <body>
         <Intro />
@@ -65,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <OjdznCredit from="blocksmithbrokerage" />
         <SmoothScroll />
+        <Analytics />
       </body>
     </html>
   );

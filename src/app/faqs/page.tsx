@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "FAQs",
   description:
     "Answers to common questions about buying, payment, title documents and working with Blocsmith in Lagos.",
+  alternates: { canonical: "/faqs" },
 };
 
 export default function FaqsPage() {

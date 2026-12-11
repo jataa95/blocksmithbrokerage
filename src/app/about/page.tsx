@@ -8,7 +8,9 @@ import { Testimonials } from "@/components/Voices";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Blocsmith is a Lagos real estate brokerage built on trust, transparency and tailored service.",
+  description:
+    "Blocsmith is a Lagos real estate brokerage built on trust, transparency and tailored service.",
+  alternates: { canonical: "/about" },
 };
 
 const values = [
@@ -36,7 +38,11 @@ export default function AboutPage() {
         image="/images/hero-living.webp"
       />
       <Statement link={false} />
-      <Steps label="What we stand for" title={"Our\n*principles.*"} items={values} />
+      <Steps
+        label="What we stand for"
+        title={"Our\n*principles.*"}
+        items={values}
+      />
       <Showcase />
       <Testimonials />
       <Cta />

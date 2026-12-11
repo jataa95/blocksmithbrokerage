@@ -1,14 +1,22 @@
 import { brand } from "./content";
 
+/** The live domain. Share cards, the sitemap and structured data point here. */
+export const PRODUCTION_URL = "https://www.blocsmithbrokerage.com";
+
 /**
- * Canonical site URL. Vercel provides the production domain at build time;
- * set NEXT_PUBLIC_SITE_URL to override it (e.g. once a custom domain is live).
+ * Canonical site URL: the live domain on production builds, the deployment's
+ * own URL on Vercel previews, localhost in development. NEXT_PUBLIC_SITE_URL
+ * overrides all of these.
  */
 export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+    (process.env.VERCEL_ENV === "production"
+      ? PRODUCTION_URL
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : process.env.NODE_ENV === "production"
+          ? PRODUCTION_URL
+          : "http://localhost:3000"),
 );
 
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();
